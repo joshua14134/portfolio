@@ -1,0 +1,6 @@
+{
+  "name": "Joshua Colaco Portfolio",
+  "description": "An interactive cinematic portfolio for Joshua Colaco, Full-Stack Developer and AI Engineer, styled in Obsidian Noir with dynamic project galleries, tech ecosystems, and a Gemini AI interactive chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,229 @@
+import goaLuxeImg from "./assets/images/projects/goa_luxe.jpg";
+import aiChatbotImg from "./assets/images/projects/ai_chatbot_interface.jpg";
+import colacoHutImg from "./assets/images/projects/colaco_hut.jpg";
+import ourPeopleImg from "./assets/images/projects/ourpeople.jpg";
+import vrCarImg from "./assets/images/projects/vr_car_customization.jpg";
+import guardianWalkImg from "./assets/images/projects/guardian_walk_device.jpg";
+
+export interface Project {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  stack: string[];
+  image: string;
+  description: string;
+  link: string;
+  github?: string;
+}
+
+export interface Internship {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  icon: string;
+  color: "primary" | "secondary" | "tertiary";
+  type: string;
+}
+
+export interface Experience {
+  id: string;
+  title: string;
+  company: string;
+  period: string;
+  description: string;
+  icon: string;
+  type: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  name: string;
+  icon: string;
+  skills: string[];
+  description: string;
+}
+
+export interface VisitorMessage {
+  id: string;
+  name: string;
+  email: string;
+  text: string;
+  date: string;
+}
+
+export const PORTFOLIO_DATA = {
+  aboutText: "Currently pursuing a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE). My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures.",
+  stats: {
+    projectsCount: 6,
+    liveSitesCount: 4,
+  },
+  github: "https://github.com/joshua14134",
+  linkedin: "https://www.linkedin.com/in/joshua-colaco-b8927325a/",
+  email: "joshuacolaco321@gmail.com",
+  phone: "+918421009736",
+  location: "Velim, Salcete, Goa, India",
+  education: [
+    {
+      degree: "Bachelor of Engineering in Electronics and Computer Engineering",
+      period: "2022 — 2026",
+      institution: "Padre Conceicao College of Engineering (PCCE), Verna",
+      details: "Focusing on advanced computer architecture, embedded hardware/software integration, machine learning algorithms, and high-performance full-stack systems."
+    },
+    {
+      degree: "Higher Secondary School Certificate (Science)",
+      period: "2020 — 2022",
+      institution: "Loyola Higher Secondary School, Margao",
+      details: "Completed core science curriculum with specialization in Physics, Chemistry, Mathematics, and Computer Science."
+    }
+  ],
+  projects: [
+    {
+      id: "goa-luxe",
+      index: "01",
+      title: "Goa Luxe",
+      category: "Full Stack Web Application",
+      stack: ["React", "TypeScript", "Express", "Prisma", "MySQL", "Gemini AI"],
+      image: goaLuxeImg,
+      description: "Premium luxury car rental platform featuring secure authentication, online booking, dynamic travel recommendations, fleet management, and customer dashboards.",
+      link: "https://goa-luxe-car-rental.vercel.app/",
+      github: "https://github.com/joshua14134/goa-luxe-car-rental",
+    },
+    {
+      id: "ai-chatbot",
+      index: "02",
+      title: "AI Chatbot Platform",
+      category: "AI Systems",
+      stack: ["React", "FastAPI", "MySQL", "Prisma", "Groq AI", "LLMs"],
+      image: aiChatbotImg,
+      description: "Enterprise AI Assistant with secure user authentication, scalable backend architecture, and persistent conversation logs.",
+      link: "https://ai-chatbot-platform-zeta.vercel.app/",
+      github: "https://github.com/joshua14134/ai-chatbot-platform",
+    },
+    {
+      id: "colaco-hut",
+      index: "03",
+      title: "The Colaco Hut",
+      category: "Full Stack Web Application",
+      stack: ["React", "TypeScript", "Express", "Prisma", "MySQL"],
+      image: colacoHutImg,
+      description: "Complete restaurant ecosystem including reservations, menu management, and real-time business analytics.",
+      link: "https://the-colaco-hut.vercel.app/",
+      github: "https://github.com/joshua14134/the-colaco-hut",
+    },
+    {
+      id: "ourpeople",
+      index: "04",
+      title: "OurPeople",
+      category: "Web Platform",
+      stack: ["React", "TypeScript", "Node.js", "Express", "Database Systems"],
+      image: ourPeopleImg,
+      description: "Community & Organization Platform designed with fluid micro-interactions and optimized layouts.",
+      link: "https://ourpeople-omega.vercel.app/",
+      github: "https://github.com/joshua14134/ourpeople",
+    },
+    {
+      id: "vr-studio",
+      index: "05",
+      title: "VR Car Customization",
+      category: "VR / Unity",
+      stack: ["Unity", "C#", "XR Toolkit", "VR Interaction", "3D Design"],
+      image: vrCarImg,
+      description: "Immersive VR Design Studio offering an interactive environment for real-time high-fidelity vehicle design and exploration.",
+      link: "",
+      github: "https://github.com/joshua14134/vr-car-customization",
+    },
+    {
+      id: "guardian-walk",
+      index: "06",
+      title: "GuardianWalk",
+      category: "Hardware / AI",
+      stack: ["ESP32-CAM", "YOLOv8", "Python", "Flask", "Bluetooth", "Embedded Systems"],
+      image: guardianWalkImg,
+      description: "Computer-vision-powered wearable navigation system for visually impaired users.",
+      link: "",
+      github: "https://github.com/joshua14134/GuardianWalk",
+    },
+  ],
+  experiences: [
+    {
+      id: "cur-explore",
+      title: "Exploring & Building",
+      company: "PCCE Verna",
+      period: "Present",
+      description: "Deep diving into advanced Machine Learning architectures, Cloud operations, and Full-Stack development while finishing senior-year coursework.",
+      icon: "rocket_launch",
+      type: "Academic & Research",
+    },
+    {
+      id: "ifb-wash",
+      title: "R&D Test Laboratory Intern",
+      company: "IFB Washing Machine Plant, Goa",
+      period: "07 July 2025 — 30 August 2025",
+      description: "Conducted vibration analysis, load durability evaluations, and safety compliance test protocols for next-generation hardware. Ensured hardware quality benchmarks via advanced data acquisition systems.",
+      icon: "settings_suggest",
+      type: "On-Site / Industry",
+    },
+    {
+      id: "eduskills",
+      title: "Data Analytics Intern",
+      company: "EduSkills Foundation",
+      period: "Nov 2024 — Dec 2024",
+      description: "Utilized Alteryx for data wrangling, automation pipelines, and modeling. Processed heavy operational datasets to feed predictive statistical indicators into core decision panels.",
+      icon: "analytics",
+      type: "Virtual / Research",
+    },
+    {
+      id: "edunet",
+      title: "Data Science Intern",
+      company: "Edunet Foundation",
+      period: "Oct 2024 — Nov 2024",
+      description: "Developed custom LLM retrieval pipelines and NLP categorization logic. Standardized operational dashboard designs to visualize intricate analytics reports, trimming query turnaround time.",
+      icon: "psychology",
+      type: "Virtual / Industry",
+    },
+    {
+      id: "google-genai",
+      title: "Software Engineering Internship",
+      company: "Google Program",
+      period: "July 2024 — Sept 2024",
+      description: "Built semantic pipelines, optimized custom prompts for large-scale models, and fine-tuned lightweight ML parameters on standard NLP tasks.",
+      icon: "auto_awesome",
+      type: "Virtual / Specialization",
+    },
+  ],
+  skills: [
+    {
+      id: "lang",
+      title: "Languages",
+      skills: "TypeScript, JavaScript, Python, C#, C++, Java, SQL, HTML5/CSS3",
+    },
+    {
+      id: "front",
+      title: "Frontend",
+      skills: "React 19, Next.js, Tailwind CSS, Framer Motion, WebGL Canvas, Vite, D3.js",
+    },
+    {
+      id: "back",
+      title: "Backend",
+      skills: "Node.js, Express, Prisma ORM, MySQL, REST APIs, Node Server Caching",
+    },
+    {
+      id: "ml",
+      title: "ML & Vision",
+      skills: "MLOps, Model Pipelines, YOLOv8 Core, OpenCV, Fine-Tuning, Vector Search",
+    },
+    {
+      id: "embed",
+      title: "Embedded Systems",
+      skills: "ESP32 DevKit, Arduino, Hardware Integration, Sensor Calibration, Tactile Microchips",
+    },
+    {
+      id: "tools",
+      title: "VR & Tools",
+      skills: "Unity Engine, Meta Quest SDK, Git/GitHub, Figma Design, Blender 3D Modeling",
+    },
+  ],
+};
