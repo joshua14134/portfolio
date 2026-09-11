@@ -67,11 +67,11 @@ export const PORTFOLIO_DATA = {
   location: "Velim, Salcete, Goa, India",
   education: [
     {
-      degree: "Bachelor of Engineering in Electronics and Computer Engineering",
-      period: "2022 — 2026",
-      institution: "Padre Conceicao College of Engineering (PCCE), Verna",
-      details: "Focusing on advanced computer architecture, embedded hardware/software integration, machine learning algorithms, and high-performance full-stack systems."
-    },
+  degree: "Bachelor of Engineering (B.E.) in Electronics and Computer Engineering",
+  period: "2022 — 2026",
+  institution: "Padre Conceicao College of Engineering (PCCE), Verna",
+  details: "Electronics and Computer Engineering, with a focus on computer architecture, embedded systems, software development, and machine learning."
+},
     {
       degree: "Higher Secondary School Certificate (Science)",
       period: "2020 — 2022",
@@ -149,23 +149,23 @@ export const PORTFOLIO_DATA = {
   ],
   experiences: [
     {
-      id: "cur-explore",
-      title: "Exploring & Building",
-      company: "PCCE Verna",
-      period: "Present",
-      description: "Deep diving into advanced Machine Learning architectures, Cloud operations, and Full-Stack development while finishing senior-year coursework.",
-      icon: "rocket_launch",
-      type: "Academic & Research",
-    },
+  id: "cur-explore",
+  title: "Exploring & Building",
+  company: "PCCE Verna",
+  period: "2026",
+  description: "Continuing to build and strengthen my skills in Machine Learning, Cloud technologies, and Full-Stack development through hands-on projects and practical learning.",
+  icon: "rocket_launch",
+  type: "Personal & Technical Development",
+},
     {
-      id: "ifb-wash",
-      title: "R&D Test Laboratory Intern",
-      company: "IFB Washing Machine Plant, Goa",
-      period: "07 July 2025 — 30 August 2025",
-      description: "Conducted vibration analysis, load durability evaluations, and safety compliance test protocols for next-generation hardware. Ensured hardware quality benchmarks via advanced data acquisition systems.",
-      icon: "settings_suggest",
-      type: "On-Site / Industry",
-    },
+  id: "ifb-wash",
+  title: "R&D Test Laboratory Intern",
+  company: "IFB Washing Machine Plant, Goa",
+  period: "07 July 2025 — 30 August 2025",
+  description: "Supported R&D Test Laboratory activities involving software testing, product validation, connected-appliance functionality, and quality compliance. Collected and analysed software-captured test data from power/energy analysers and flow meters to evaluate product performance, efficiency, and operating trends. Conducted FOTA firmware testing over Wi-Fi and developed an Arduino-based digital tachometer using sensors and an I²C LCD to measure and display washing-machine motor RPM.",
+  icon: "settings_suggest",
+  type: "On-Site / Industry",
+},
     {
       id: "eduskills",
       title: "Data Analytics Intern",

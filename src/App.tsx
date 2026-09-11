@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Sparkles, Github, Linkedin, Mail, MapPin, Check, Menu, X, ArrowUpRight, ArrowUp, CheckCircle2, AlertCircle, Copy } from "lucide-react";
-import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate, AnimatePresence } from "motion/react";
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate, AnimatePresence, type Variants } from "motion/react";
 import { PORTFOLIO_DATA, VisitorMessage } from "./types";
 import ShaderBackground from "./components/ShaderBackground";
 import NavigationDock from "./components/NavigationDock";
@@ -17,7 +17,7 @@ import joshuaPortrait from "./assets/images/profile/joshua_colaco_portrait.jpg";
 import heroVideo from "./assets/videos/hero_background.mp4";
 import resumePdf from "./assets/resume/Joshua_Colaco_Resume.pdf";
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -27,7 +27,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
@@ -39,7 +39,7 @@ const itemVariants = {
   },
 };
 
-const heroContainerVariants = {
+const heroContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -48,7 +48,7 @@ const heroContainerVariants = {
   },
 };
 
-const subtitleContainerVariants = {
+const subtitleContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -58,7 +58,7 @@ const subtitleContainerVariants = {
   },
 };
 
-const letterVariants = {
+const letterVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 16,
@@ -625,7 +625,7 @@ export default function App() {
             {}
             <div className="flex flex-col gap-[9px]">
               <blockquote className="font-serif italic text-[24px] sm:text-[30px] lg:text-[36px] text-white/95 leading-[1.3] tracking-normal max-w-xl">
-                "I engineer intelligent systems, <span className="text-primary not-italic font-sans font-bold bg-gradient-to-r from-primary to-primary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,179,179,0.25)]">scalable platforms</span>, and <span className="text-secondary not-italic font-sans font-bold bg-gradient-to-r from-secondary to-secondary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,183,123,0.25)]">immersive experiences</span> that turn ambitious ideas into reality."
+                "I engineer intelligent systems, <span className="not-italic font-sans font-bold bg-gradient-to-r from-primary to-primary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,179,179,0.25)]">scalable platforms</span>, and <span className="not-italic font-sans font-bold bg-gradient-to-r from-secondary to-secondary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,183,123,0.25)]">immersive experiences</span> that turn ambitious ideas into reality."
               </blockquote>
             </div>
 

@@ -357,8 +357,8 @@ export default function VisualShowroom() {
   return (
     <section id="work" className="relative min-h-screen bg-[#020202] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/5">
       {}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] max-w-[800px] rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.03)_0%,transparent_70%)] blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-size-[40px_40px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] max-w-200 rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.03)_0%,transparent_70%)] blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto mb-16 md:mb-24 space-y-6 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF4D6D]/10 border border-[#FF4D6D]/20 rounded-full">
@@ -416,11 +416,11 @@ export default function VisualShowroom() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ scale: 1.03, y: -8 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="group relative h-[380px] md:h-[420px] lg:h-[440px] w-full flex flex-col justify-between bg-[#0a0a0a]/60 border border-white/5 rounded-2xl overflow-hidden cursor-pointer hover:border-[#FF4D6D]/40 hover:shadow-[0_15px_30px_rgba(255,77,109,0.08)] transition-all duration-300"
+                className="group relative h-95 md:h-105 lg:h-110 w-full flex flex-col justify-between bg-[#0a0a0a]/60 border border-white/5 rounded-2xl overflow-hidden cursor-pointer hover:border-[#FF4D6D]/40 hover:shadow-[0_15px_30px_rgba(255,77,109,0.08)] transition-all duration-300"
                 onClick={() => handleOpenLightbox(artifact)}
               >
                 {}
-                <div className="relative h-[220px] md:h-[235px] lg:h-[245px] w-full overflow-hidden bg-black z-0">
+                <div className="relative h-55 md:h-58.75 lg:h-61.25 w-full overflow-hidden bg-black z-0">
                   <img
                     src={artifact.imgSrc}
                     alt={artifact.title}
@@ -429,8 +429,8 @@ export default function VisualShowroom() {
                   />
 
                   {}
-                  <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40 pointer-events-none" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-size-[16px_16px] opacity-40 pointer-events-none" />
+                  <div className="absolute inset-0 bg-linear-to-t from-[#0a0a0a] via-transparent to-transparent" />
                 </div>
 
                 {}
@@ -451,12 +451,12 @@ export default function VisualShowroom() {
                     {}
                     <div className="flex flex-wrap gap-1">
                       {artifact.tech.slice(0, 3).map((t, idx) => (
-                        <span key={idx} className="px-2 py-0.5 font-mono text-[9px] text-white/55 bg-white/[0.04] border border-white/5 rounded-md">
+                        <span key={idx} className="px-2 py-0.5 font-mono text-[9px] text-white/55 bg-white/4 border border-white/5 rounded-md">
                           {t}
                         </span>
                       ))}
                       {artifact.tech.length > 3 && (
-                        <span className="px-2 py-0.5 font-mono text-[9px] text-white/30 bg-white/[0.02] border border-transparent rounded-md">
+                        <span className="px-2 py-0.5 font-mono text-[9px] text-white/30 bg-white/2 border border-transparent rounded-md">
                           +{artifact.tech.length - 3}
                         </span>
                       )}
@@ -484,15 +484,15 @@ export default function VisualShowroom() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onMouseMove={handleOverlayMouseMove}
-            className="fixed inset-0 z-[1000] w-screen h-screen bg-black/92 backdrop-blur-xl flex items-center justify-center p-4 md:p-6 overflow-hidden select-none"
+            className="fixed inset-0 z-1000 w-screen h-screen bg-black/92 backdrop-blur-xl flex items-center justify-center p-4 md:p-6 overflow-hidden select-none"
           >
             {}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/85 to-black/98 pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/85 to-black/98 pointer-events-none" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] h-[75vh] rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.06)_0%,transparent_70%)] blur-[120px] pointer-events-none" />
 
             {}
             <motion.div
-              className="absolute pointer-events-none rounded-full w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(255,77,109,0.11)_0%,transparent_70%)] blur-[90px] z-0"
+              className="absolute pointer-events-none rounded-full w-162.5 h-162.5 bg-[radial-gradient(circle,rgba(255,77,109,0.11)_0%,transparent_70%)] blur-[90px] z-0"
               animate={{
                 x: overlayMousePos.x - 325,
                 y: overlayMousePos.y - 325,
@@ -512,11 +512,11 @@ export default function VisualShowroom() {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onMouseMove={handleModalMouseMove}
-              className="w-[95%] h-[90%] md:w-[92%] md:h-[85%] lg:w-[88vw] lg:max-w-[1440px] lg:h-[82vh] flex flex-col md:flex-row items-stretch justify-between relative bg-[#050505] rounded-[24px] md:rounded-[32px] overflow-hidden border border-white/[0.08] shadow-[0_4px_120px_rgba(255,51,85,0.08),0_40px_120px_rgba(0,0,0,0.65)] z-10"
+              className="w-[95%] h-[90%] md:w-[92%] md:h-[85%] lg:w-[88vw] lg:max-w-360 lg:h-[82vh] flex flex-col md:flex-row items-stretch justify-between relative bg-[#050505] rounded-3xl md:rounded-4xl overflow-hidden border border-white/8 shadow-[0_4px_120px_rgba(255,51,85,0.08),0_40px_120px_rgba(0,0,0,0.65)] z-10"
             >
               {}
               <motion.div
-                className="absolute pointer-events-none blur-[120px] opacity-55 z-0 bg-[radial-gradient(circle_350px_at_center,rgba(255,77,109,0.16),transparent_80%)] w-[700px] h-[700px] rounded-full"
+                className="absolute pointer-events-none blur-[120px] opacity-55 z-0 bg-[radial-gradient(circle_350px_at_center,rgba(255,77,109,0.16),transparent_80%)] w-175 h-175 rounded-full"
                 animate={{
                   x: modalMousePos.x - 350,
                   y: modalMousePos.y - 350,
@@ -532,7 +532,7 @@ export default function VisualShowroom() {
               {}
               <button
                 onClick={handleCloseLightbox}
-                className="absolute top-6 left-6 z-[50] h-10 px-4 flex items-center gap-2 rounded-full bg-black/85 hover:bg-[#FF4D6D]/15 text-white/85 hover:text-white border border-white/10 hover:border-[#FF4D6D]/30 transition-all duration-300 cursor-pointer font-mono text-[10px] uppercase tracking-wider shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                className="absolute top-6 left-6 z-50 h-10 px-4 flex items-center gap-2 rounded-full bg-black/85 hover:bg-[#FF4D6D]/15 text-white/85 hover:text-white border border-white/10 hover:border-[#FF4D6D]/30 transition-all duration-300 cursor-pointer font-mono text-[10px] uppercase tracking-wider shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
                 aria-label="Back To Showroom"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-[#FF4D6D]" />
@@ -546,11 +546,11 @@ export default function VisualShowroom() {
                 ref={rightPanelRef}
                 onMouseMove={handleLeftPanelMouseMove}
                 onMouseLeave={handleLeftPanelMouseLeave}
-                className="w-full md:w-[38%] flex-[38] h-[40%] md:h-full flex items-center justify-center bg-[#020202] p-4 md:p-6 lg:p-8 relative overflow-hidden order-first border-b md:border-b-0 md:border-r border-white/5 z-10 shrink-0"
+                className="w-full md:w-[38%] flex-38 h-[40%] md:h-full flex items-center justify-center bg-[#020202] p-4 md:p-6 lg:p-8 relative overflow-hidden order-first border-b md:border-b-0 md:border-r border-white/5 z-10 shrink-0"
               >
                 {}
                 {activeArtifact.prototypeUrl && (
-                  <div className="absolute top-6 right-6 z-[50] bg-black/90 backdrop-blur-md border border-white/10 p-0.5 rounded-full flex items-center gap-1 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+                  <div className="absolute top-6 right-6 z-50 bg-black/90 backdrop-blur-md border border-white/10 p-0.5 rounded-full flex items-center gap-1 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
                     <button
                       onClick={() => setIsLivePreview(false)}
                       className={`h-7 px-3.5 rounded-full text-[9px] font-mono uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 ${
@@ -579,7 +579,7 @@ export default function VisualShowroom() {
 
                 {}
                 <div
-                  className="absolute w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(255,51,85,0.03)_0%,transparent_70%)] blur-[50px] pointer-events-none transition-transform duration-300 ease-out"
+                  className="absolute w-100 h-100 rounded-full bg-[radial-gradient(circle,rgba(255,51,85,0.03)_0%,transparent_70%)] blur-[50px] pointer-events-none transition-transform duration-300 ease-out"
                   style={{ transform: `translate(${mousePosition.x * -1}px, ${mousePosition.y * -1}px)` }}
                 />
 
@@ -590,7 +590,7 @@ export default function VisualShowroom() {
                 <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-white/10 pointer-events-none" />
 
                 {}
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.05] z-10 bg-black">
+                <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[20px] border border-white/5 z-10 bg-black">
 
                   {isLivePreview && activeArtifact.prototypeUrl ? (
                     <div className="absolute inset-0 w-full h-full">
@@ -637,8 +637,8 @@ export default function VisualShowroom() {
                       </div>
 
                       {}
-                      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
-                      <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
+                      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-black/80 to-transparent pointer-events-none" />
+                      <div className="absolute inset-x-0 top-0 h-1/5 bg-linear-to-b from-black/50 to-transparent pointer-events-none" />
 
                       {}
                       {!isImgLoaded && (
@@ -676,7 +676,7 @@ export default function VisualShowroom() {
               {}
               <div
                 id="showroom-right-panel"
-                className="w-full md:w-[62%] flex-[62] h-[60%] md:h-full flex flex-col justify-between bg-[#050505] relative z-20 border-t md:border-t-0 border-white/5 shrink-0"
+                className="w-full md:w-[62%] flex-62 h-[60%] md:h-full flex flex-col justify-between bg-[#050505] relative z-20 border-t md:border-t-0 border-white/5 shrink-0"
               >
                 {}
                 <div className="flex-1 overflow-y-auto p-5 sm:p-6 md:p-8 lg:p-10 space-y-6 scrollbar-thin scrollbar-thumb-white/10 pt-20 md:pt-16">
@@ -692,7 +692,7 @@ export default function VisualShowroom() {
                   </div>
 
                   {}
-                  <h3 className="font-display font-extrabold uppercase text-white tracking-tight leading-[1.1] text-lg sm:text-xl md:text-[22px] lg:text-[26px] max-w-full break-words">
+                  <h3 className="font-display font-extrabold uppercase text-white tracking-tight leading-[1.1] text-lg sm:text-xl md:text-[22px] lg:text-[26px] max-w-full wrap-break-word">
                     {activeArtifact.title}
                   </h3>
 
@@ -720,7 +720,7 @@ export default function VisualShowroom() {
                   <div className="space-y-3">
 
                     {}
-                    <div className="flex gap-1 bg-white/[0.02] border border-white/5 p-1 rounded-lg">
+                    <div className="flex gap-1 bg-white/2 border border-white/5 p-1 rounded-lg">
                       {(["capabilities", "architecture", "benefits"] as const).map((tab) => {
                         const isActive = activeTab === tab;
                         const label = tab === "capabilities" ? "Core Capabilities" : tab === "architecture" ? "Architecture" : "Key Benefits";
@@ -739,7 +739,7 @@ export default function VisualShowroom() {
                     </div>
 
                     {}
-                    <div className="p-4 rounded-xl bg-white/[0.01] border border-white/[0.04] min-h-[110px] flex flex-col justify-center">
+                    <div className="p-4 rounded-xl bg-white/1 border border-white/4 min-h-27.5 flex flex-col justify-center">
                       <AnimatePresence mode="wait">
                         {activeTab === "capabilities" && (
                           <motion.div
@@ -802,7 +802,7 @@ export default function VisualShowroom() {
                       {activeArtifact.tech.map((t: string, i: number) => (
                         <span
                           key={i}
-                          className="inline-flex items-center justify-center h-[36px] px-[16px] text-[10px] font-mono text-white/80 bg-white/[0.03] border border-white/10 rounded-full hover:border-[#FF4D6D]/40 hover:bg-[#FF4D6D]/10 transition-all duration-300"
+                          className="inline-flex items-center justify-center h-9 px-4 text-[10px] font-mono text-white/80 bg-white/3 border border-white/10 rounded-full hover:border-[#FF4D6D]/40 hover:bg-[#FF4D6D]/10 transition-all duration-300"
                         >
                           {t}
                         </span>
@@ -820,20 +820,20 @@ export default function VisualShowroom() {
                       href={activeArtifact.prototypeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF3355] to-[#FF4D6D] text-white font-mono text-[11px] font-bold uppercase tracking-widest transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(255,77,109,0.45)] cursor-pointer"
+                      className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#FF3355] to-[#FF4D6D] text-white font-mono text-[11px] font-bold uppercase tracking-widest transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(255,77,109,0.45)] cursor-pointer"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       {activeArtifact.category === "UI / UX" ? "View Figma Prototype" : "View Live Demo"}
                     </a>
                   ) : (
-                    <div className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-white/[0.02] border border-white/5 text-neutral-400 font-mono text-[11px] uppercase tracking-widest select-none">
+                    <div className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-white/2 border border-white/5 text-neutral-400 font-mono text-[11px] uppercase tracking-widest select-none">
                       Mockup Asset Only
                     </div>
                   )}
 
                   <button
                     onClick={handleCloseLightbox}
-                    className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#FF4D6D]/40 text-white/90 hover:text-white font-mono text-[11px] font-bold uppercase tracking-widest transition-all duration-300 hover:bg-white/[0.08] cursor-pointer"
+                    className="flex-1 h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-white/4 border border-white/10 hover:border-[#FF4D6D]/40 text-white/90 hover:text-white font-mono text-[11px] font-bold uppercase tracking-widest transition-all duration-300 hover:bg-white/8 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     Back to Showroom
