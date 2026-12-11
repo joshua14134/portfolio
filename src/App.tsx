@@ -382,11 +382,11 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-[120] bg-black/95 w-full min-h-screen backdrop-blur-[45px] flex flex-col justify-between p-6 sm:p-10 md:p-16 select-none overflow-y-auto overscroll-contain"
+            className="fixed inset-0 z-120 bg-black/95 w-full min-h-screen backdrop-blur-[45px] flex flex-col justify-between p-6 sm:p-10 md:p-16 select-none overflow-y-auto overscroll-contain"
             style={{ minHeight: "100svh" }}
           >
             {}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-30" />
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-size-[40px_40px] pointer-events-none opacity-30" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vh] rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.12)_0%,transparent_70%)] blur-[100px] pointer-events-none z-0" />
 
             {}
@@ -396,7 +396,7 @@ export default function App() {
               </span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-[52px] h-[52px] flex items-center justify-center text-white/70 hover:text-[#FF3355] hover:scale-110 transition-all duration-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FF3355]/40 rounded-full cursor-pointer hover:rotate-90"
+                className="w-13 h-13 flex items-center justify-center text-white/70 hover:text-[#FF3355] hover:scale-110 transition-all duration-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FF3355]/40 rounded-full cursor-pointer hover:rotate-90"
                 aria-label="Close Menu"
               >
                 <X className="w-5 h-5" />
@@ -442,11 +442,11 @@ export default function App() {
                   href={resumePdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-[#ffb3b3] text-[#000000] hover:bg-white font-mono text-[9px] uppercase tracking-widest font-black transition-all flex items-center gap-1.5 cursor-pointer decoration-none shadow-[0_4px_14px_rgba(255,179,179,0.35)] border border-white/10"
+                  className="px-6 py-2.5 rounded-full bg-primary text-[#000000] hover:bg-white font-mono text-[9px] uppercase tracking-widest font-black transition-all flex items-center gap-1.5 cursor-pointer decoration-none shadow-[0_4px_14px_rgba(255,179,179,0.35)] border border-white/10"
                   style={{ color: "#000000" }}
                 >
                   <span>View Resume</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-95 stroke-[3]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-95 stroke-3" />
                 </a>
               </motion.div>
             </div>
@@ -516,11 +516,11 @@ export default function App() {
               }}
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-[#050505]/80 to-[#050505] z-10" />
+          <div className="absolute inset-0 bg-linear-to-b from-[#050505]/40 via-[#050505]/80 to-[#050505] z-10" />
 
           {}
-          <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/30 via-orange-500/15 to-cyan-500/30 mix-blend-color saturate-200 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-900/30 via-transparent to-[#050505] mix-blend-screen z-10" />
+          <div className="absolute inset-0 bg-linear-to-tr from-violet-600/30 via-orange-500/15 to-cyan-500/30 mix-blend-color saturate-200 z-10" />
+          <div className="absolute inset-0 bg-linear-to-b from-blue-900/30 via-transparent to-[#050505] mix-blend-screen z-10" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,100,0,0.15)_0%,transparent_60%)] z-10 animate-pulse" style={{ animationDuration: "8s" }} />
 
           {}
@@ -608,7 +608,7 @@ export default function App() {
 
         {}
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-20">
-          <div className="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent animate-pulse" />
+          <div className="w-px h-12 bg-linear-to-b from-primary to-transparent animate-pulse" />
           <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-on-surface-variant opacity-75">
             Explore My Orbit
           </span>
@@ -621,7 +621,7 @@ export default function App() {
       {}
       <section className="px-4 sm:px-6 py-10 md:py-16 max-w-7xl mx-auto relative z-10 overflow-hidden reveal" id="about">
         {}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[800px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.05)_0%,transparent_70%)] blur-[100px] pointer-events-none -z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-200 h-125 rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.05)_0%,transparent_70%)] blur-[100px] pointer-events-none -z-10" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {}
@@ -633,8 +633,8 @@ export default function App() {
             className="lg:col-span-5 relative group reveal"
           >
             {}
-            <div className="absolute -inset-1.5 bg-gradient-to-r from-[#dc143c] via-[#ff5e00] to-[#00f2fe] rounded-2xl blur-md opacity-45 group-hover:opacity-85 transition duration-1000 group-hover:duration-300 -z-10 animate-[pulse_4s_ease-in-out_infinite]" />
-            <div className="aspect-[4/5] w-full glass-card overflow-hidden rounded-2xl border border-white/20 shadow-[0_0_50px_rgba(0,0,0,0.9)] relative z-10">
+            <div className="absolute -inset-1.5 bg-linear-to-r from-primary-container via-[#ff5e00] to-[#00f2fe] rounded-2xl blur-md opacity-45 group-hover:opacity-85 transition duration-1000 group-hover:duration-300 -z-10 animate-[pulse_4s_ease-in-out_infinite]" />
+            <div className="aspect-4/5 w-full glass-card overflow-hidden rounded-2xl border border-white/20 shadow-[0_0_50px_rgba(0,0,0,0.9)] relative z-10">
               <img
                 alt="Portrait of Joshua Colaco"
                 className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100 grayscale group-hover:grayscale-0"
@@ -655,22 +655,22 @@ export default function App() {
             className="lg:col-span-7 flex flex-col justify-start"
           >
             {}
-            <div className="flex flex-col gap-[9px]">
+            <div className="flex flex-col gap-2.25">
               <blockquote className="font-serif italic text-[24px] sm:text-[30px] lg:text-[36px] text-white/95 leading-[1.3] tracking-normal max-w-xl">
-                "I engineer intelligent systems, <span className="not-italic font-sans font-bold bg-gradient-to-r from-primary to-primary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,179,179,0.25)]">scalable platforms</span>, and <span className="not-italic font-sans font-bold bg-gradient-to-r from-secondary to-secondary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,183,123,0.25)]">immersive experiences</span> that turn ambitious ideas into reality."
+                "I engineer intelligent systems, <span className="not-italic font-sans font-bold bg-linear-to-r from-primary to-primary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,179,179,0.25)]">scalable platforms</span>, and <span className="not-italic font-sans font-bold bg-linear-to-r from-secondary to-secondary/90 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,183,123,0.25)]">immersive experiences</span> that turn ambitious ideas into reality."
               </blockquote>
             </div>
 
             {}
-            <div className="w-full h-[1px] bg-gradient-to-r from-[#dc143c]/20 to-transparent mt-[12px] mb-[12px]" />
+            <div className="w-full h-px bg-linear-to-r from-primary-container/20 to-transparent mt-3 mb-3" />
 
             {}
             <div className="flex flex-col">
-              <h3 className="font-display text-[16px] sm:text-[20px] font-black uppercase tracking-tight text-white mb-[15px] leading-none">
+              <h3 className="font-display text-[16px] sm:text-[20px] font-black uppercase tracking-tight text-white mb-3.75 leading-none">
                 THE MANIFESTO
               </h3>
 
-              <div className="space-y-[12px] text-on-surface-variant font-sans text-[13px] sm:text-[14px] leading-[1.6] font-normal max-w-[540px]">
+              <div className="space-y-3 text-on-surface-variant font-sans text-[13px] sm:text-[14px] leading-[1.6] font-normal max-w-135">
                 <p>
                   I build intelligent software, AI-powered systems, and immersive digital experiences that blend innovation with real-world impact.
                 </p>
@@ -768,7 +768,7 @@ export default function App() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-10">
         <div className="relative flex items-center justify-center">
           <motion.div
-            className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#dc143c]/35 to-transparent"
+            className="w-full h-px bg-linear-to-r from-transparent via-primary-container/35 to-transparent"
             initial={{ scaleX: 0, opacity: 0 }}
             whileInView={{ scaleX: 1, opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -776,7 +776,7 @@ export default function App() {
             style={{ originX: 0.5 }}
           />
           <motion.div
-            className="absolute w-2 h-2 rounded-full bg-[#dc143c] blur-[1px]"
+            className="absolute w-2 h-2 rounded-full bg-primary-container blur-[1px]"
             initial={{ scale: 0, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -784,7 +784,7 @@ export default function App() {
           />
           {/* Subtle pulse ring around the center dot */}
           <motion.div
-            className="absolute w-4 h-4 rounded-full border border-[#dc143c]/40"
+            className="absolute w-4 h-4 rounded-full border border-primary-container/40"
             initial={{ scale: 0.5, opacity: 0 }}
             whileInView={{ scale: [0.5, 1.8], opacity: [0, 0.8, 0] }}
             viewport={{ once: true, margin: "-100px" }}
@@ -863,7 +863,7 @@ export default function App() {
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between">
                   <button
                     onClick={() => setContactSubmitted(false)}
-                    className="text-xs text-[#dc143c] hover:text-[#ff5e00] font-mono uppercase tracking-wider bg-transparent border-0 cursor-pointer transition-colors duration-300 flex items-center gap-1"
+                    className="text-xs text-primary-container hover:text-[#ff5e00] font-mono uppercase tracking-wider bg-transparent border-0 cursor-pointer transition-colors duration-300 flex items-center gap-1"
                   >
                     Send another message &rarr;
                   </button>
@@ -1068,7 +1068,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={isSubmittingContact || !isNameValid || !isEmailValid || !isMsgValid}
-                  className="h-12 px-8 bg-[#dc143c] hover:bg-[#ff5e00] text-white font-mono font-bold uppercase tracking-widest text-[10px] rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,20,60,0.4)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-12 px-8 bg-primary-container hover:bg-[#ff5e00] text-white font-mono font-bold uppercase tracking-widest text-[10px] rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,20,60,0.4)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmittingContact ? "Sending..." : "Send Message"}
                 </button>
@@ -1092,7 +1092,7 @@ export default function App() {
                 {}
                 <a
                   href={`mailto:${PORTFOLIO_DATA.email}`}
-                  className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/[0.01]"
+                  className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/1"
                 >
                   <div className="space-y-0.5 min-w-0 pr-4">
                     <span className="font-mono text-[9px] text-primary uppercase tracking-wider block">Email</span>
@@ -1109,7 +1109,7 @@ export default function App() {
                 {PORTFOLIO_DATA.phone && (
                   <a
                     href={`tel:${PORTFOLIO_DATA.phone}`}
-                    className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/[0.01]"
+                    className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/1"
                   >
                     <div className="space-y-0.5 min-w-0 pr-4">
                       <span className="font-mono text-[9px] text-primary uppercase tracking-wider block">Phone</span>
@@ -1126,7 +1126,7 @@ export default function App() {
                 {}
                 <div className="py-4 flex items-center justify-between gap-3">
                   <div className="space-y-0.5 min-w-0 pr-2">
-                    <span className="text-sm sm:text-lg font-bold uppercase text-white/90 block break-words">
+                    <span className="text-sm sm:text-lg font-bold uppercase text-white/90 block wrap-break-word">
                       {PORTFOLIO_DATA.location}
                     </span>
                   </div>
@@ -1147,7 +1147,7 @@ export default function App() {
                   href={PORTFOLIO_DATA.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 bg-white/[0.02] hover:bg-white/[0.06] border border-white/10 hover:border-white/20 rounded-xl text-xs font-bold uppercase text-white transition-all duration-200 flex items-center gap-1.5 group"
+                  className="px-4 py-2 bg-white/2 hover:bg-white/6 border border-white/10 hover:border-white/20 rounded-xl text-xs font-bold uppercase text-white transition-all duration-200 flex items-center gap-1.5 group"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -1156,7 +1156,7 @@ export default function App() {
                   href={PORTFOLIO_DATA.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 bg-white/[0.02] hover:bg-white/[0.06] border border-white/10 hover:border-white/20 rounded-xl text-xs font-bold uppercase text-white transition-all duration-200 flex items-center gap-1.5 group"
+                  className="px-4 py-2 bg-white/2 hover:bg-white/6 border border-white/10 hover:border-white/20 rounded-xl text-xs font-bold uppercase text-white transition-all duration-200 flex items-center gap-1.5 group"
                 >
                   <span>LinkedIn</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -1209,12 +1209,12 @@ export default function App() {
             whileHover={{ y: -3, scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed right-4 sm:right-6 md:right-8 z-[80] glass-card p-3 rounded-full border border-white/10 hover:border-primary/50 text-white hover:text-primary transition-colors duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] cursor-pointer flex items-center justify-center group"
+            className="fixed right-4 sm:right-6 md:right-8 z-80 glass-card p-3 rounded-full border border-white/10 hover:border-primary/50 text-white hover:text-primary transition-colors duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] cursor-pointer flex items-center justify-center group"
             style={{ bottom: useStaticHero ? "calc(6rem + env(safe-area-inset-bottom))" : "2rem" }}
             title="Back to Top"
             aria-label="Back to Top"
           >
-            <ArrowUp className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-[2px]" />
+            <ArrowUp className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
           </motion.button>
         )}
       </AnimatePresence>
