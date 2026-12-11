@@ -75,7 +75,7 @@ const letterVariants: Variants = {
   },
 };
 
-const STATIC_HERO_QUERY = "(max-width: 767px), (hover: none), (prefers-reduced-motion: reduce)";
+const STATIC_HERO_QUERY = "(prefers-reduced-motion: reduce)";
 
 export default function App() {
   const [useStaticHero, setUseStaticHero] = useState(() =>
@@ -506,16 +506,14 @@ export default function App() {
         id="hero"
       >
         <motion.div style={{ scale: videoScale }} className="absolute inset-0 z-0 overflow-hidden">
-          {useStaticHero && (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 35%, rgba(123, 24, 48, 0.34) 0%, transparent 56%), radial-gradient(ellipse at 78% 66%, rgba(45, 62, 112, 0.18) 0%, transparent 45%), linear-gradient(145deg, #080808 0%, #171012 52%, #050505 100%)",
-              }}
-            />
-          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse at 50% 35%, rgba(123, 24, 48, 0.34) 0%, transparent 56%), radial-gradient(ellipse at 78% 66%, rgba(45, 62, 112, 0.18) 0%, transparent 45%), linear-gradient(145deg, #080808 0%, #171012 52%, #050505 100%)",
+            }}
+          />
           <div className="absolute inset-0 bg-linear-to-b from-[#050505]/40 via-[#050505]/80 to-[#050505] z-10" />
 
           {}
@@ -531,7 +529,7 @@ export default function App() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               aria-hidden="true"
               className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
             >
