@@ -12,9 +12,8 @@ export default defineConfig(() => {
       },
     },
     server: {
-
+      allowedHosts: ['.e2b.app'],
       hmr: process.env.DISABLE_HMR !== 'true',
-
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

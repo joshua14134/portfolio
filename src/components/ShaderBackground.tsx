@@ -7,6 +7,11 @@ export default function ShaderBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const useStaticBackdrop = window.matchMedia(
+      "(max-width: 767px), (hover: none), (prefers-reduced-motion: reduce)"
+    ).matches;
+    if (useStaticBackdrop) return;
+
     let gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl") as WebGLRenderingContext | null;
     if (!gl) return;
 

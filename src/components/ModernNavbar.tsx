@@ -161,8 +161,10 @@ export default function ModernNavbar({
               onClick={() =>
                 setIsMenuOpen(!isMenuOpen)
               }
-              className="p-2.5 text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/10 border border-white/10 rounded-full cursor-pointer flex items-center justify-center focus:outline-none"
-              aria-label="Toggle Fullscreen Menu"
+              className="p-2.5 text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/10 border border-white/10 rounded-full cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="site-mobile-menu"
             >
               {isMenuOpen ? (
                 <X className="w-4 h-4 text-primary" />

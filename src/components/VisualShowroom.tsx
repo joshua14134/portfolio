@@ -355,12 +355,12 @@ export default function VisualShowroom() {
     : ARTIFACTS.filter(a => a.category === (selectedCategory as any));
 
   return (
-    <section id="work" className="relative min-h-screen bg-[#020202] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/5">
+    <section id="showroom" className="relative min-h-screen bg-[#020202] py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/5">
       {}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-size-[40px_40px] pointer-events-none" />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] max-w-200 rounded-full bg-[radial-gradient(circle,rgba(220,20,60,0.03)_0%,transparent_70%)] blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto mb-16 md:mb-24 space-y-6 text-center">
+      <div className="max-w-7xl mx-auto mb-10 md:mb-24 space-y-5 md:space-y-6 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF4D6D]/10 border border-[#FF4D6D]/20 rounded-full">
           <Sparkles className="w-3 h-3 text-[#FF4D6D]" />
           <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FF4D6D] font-bold">

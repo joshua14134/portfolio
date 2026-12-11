@@ -69,8 +69,8 @@ function DockItem({
   });
 
   return (
-    <div className="flex flex-col items-center justify-center h-14 relative group">
-      <span className="absolute bottom-18 bg-[#050505]/95 text-white text-[8px] uppercase tracking-[0.2em] font-black px-2 py-1 rounded border border-white/10 opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 translate-y-1.5 group-hover:translate-y-0 whitespace-nowrap shadow-[0_5px_15px_rgba(0,0,0,0.8)] z-50">
+    <div className="flex flex-col items-center justify-center h-[60px] sm:h-14 relative group">
+      <span className="hidden sm:block absolute bottom-18 bg-[#050505]/95 text-white text-[8px] uppercase tracking-[0.2em] font-black px-2 py-1 rounded border border-white/10 opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 translate-y-1.5 group-hover:translate-y-0 whitespace-nowrap shadow-[0_5px_15px_rgba(0,0,0,0.8)] z-50">
         {label}
       </span>
 
@@ -81,7 +81,7 @@ function DockItem({
           width: size,
           height: size,
         }}
-        className={`relative flex items-center justify-center rounded-xl transition-colors duration-300 cursor-pointer ${
+        className={`relative flex items-center justify-center rounded-xl transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
           isActive
             ? "bg-primary-container text-white shadow-[0_0_15px_rgba(220,20,60,0.4)] border border-[#ff3355]/30"
             : "bg-[#111111]/85 text-white/70 hover:text-white border border-white/5 hover:border-white/10 hover:bg-[#1a1a1a]"
@@ -102,10 +102,18 @@ function DockItem({
         </motion.div>
       </motion.button>
 
+      <span
+        className={`sm:hidden mt-1 font-mono text-[7px] leading-none uppercase tracking-[0.08em] ${
+          isActive ? "text-primary" : "text-white/55"
+        }`}
+      >
+        {label}
+      </span>
+
       {isActive && (
         <motion.span
           layoutId="activeDot"
-          className="w-1 h-1 bg-primary-container rounded-full mt-2 shadow-[0_0_5px_#dc143c]"
+          className="hidden sm:block w-1 h-1 bg-primary-container rounded-full mt-2 shadow-[0_0_5px_#dc143c]"
           transition={{
             type: "spring",
             stiffness: 350,
@@ -172,7 +180,10 @@ export default function NavigationDock({
           }}
           onMouseMove={(e) => mouseX.set(e.clientX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-80 flex gap-4 px-5 py-2 items-center justify-center backdrop-blur-xl saturate-150 bg-[#070707]/80 border border-white/10 rounded-full shadow-[0_10px_25px_rgba(0,0,0,0.8)] h-17 w-70 sm:w-77.5 origin-bottom select-none"
+          role="navigation"
+          aria-label="Quick section navigation"
+          style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+          className="fixed left-1/2 -translate-x-1/2 z-80 flex gap-2.5 sm:gap-4 px-3 sm:px-5 py-2 items-center justify-center backdrop-blur-xl saturate-150 bg-[#070707]/80 border border-white/10 rounded-full shadow-[0_10px_25px_rgba(0,0,0,0.8)] h-[76px] sm:h-17 w-[calc(100vw-2rem)] max-w-[17.5rem] sm:w-77.5 sm:max-w-none origin-bottom select-none"
         >
           {items.map((item) => (
             <DockItem

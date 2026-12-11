@@ -4,6 +4,8 @@ import colacoHutImg from "./assets/images/projects/colaco_hut.jpg";
 import ourPeopleImg from "./assets/images/projects/ourpeople.jpg";
 import vrCarImg from "./assets/images/projects/vr_car_customization.jpg";
 import guardianWalkImg from "./assets/images/projects/guardian_walk_device.jpg";
+import styleIqShopifyImg from "./assets/images/projects/styleiq_shopify_theme.jpg";
+import mogachiRuchImg from "./assets/images/projects/mogachi_ruch_shopify_theme.jpg";
 
 export interface Project {
   id: string;
@@ -57,7 +59,7 @@ export interface VisitorMessage {
 export const PORTFOLIO_DATA = {
   aboutText: "Currently pursuing a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE). My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures.",
   stats: {
-    projectsCount: 6,
+    projectsCount: 8,
     liveSitesCount: 4,
   },
   github: "https://github.com/joshua14134",
@@ -140,11 +142,33 @@ export const PORTFOLIO_DATA = {
       index: "06",
       title: "GuardianWalk",
       category: "Hardware / AI",
-      stack: ["ESP32-CAM", "YOLOv8", "Python", "Flask", "Bluetooth", "Embedded Systems"],
+      stack: ["ESP32-CAM", "C++", "Python", "YOLOv8", "Flask", "Haptic Feedback"],
       image: guardianWalkImg,
-      description: "Computer-vision-powered wearable navigation system for visually impaired users.",
+      description: "Wearable navigation system that pairs ESP32-CAM and YOLOv8 obstacle detection with directional vibration alerts and Bluetooth voice guidance.",
       link: "",
       github: "https://github.com/joshua14134/GuardianWalk",
+    },
+    {
+      id: "styleiq-shopify-theme",
+      index: "07",
+      title: "STYLEIQ",
+      category: "Shopify / Fashion E-Commerce",
+      stack: ["Shopify Liquid", "JavaScript", "CSS", "JSON", "Responsive UX"],
+      image: styleIqShopifyImg,
+      description: "Luxury fashion Shopify theme with editorial layouts, responsive navigation, curated collections, product cards, and newsletter signup.",
+      link: "",
+      github: "https://github.com/joshua14134/styleiq-shopify-theme",
+    },
+    {
+      id: "mogachi-ruch-shopify-theme",
+      index: "08",
+      title: "Mogachi Ruch",
+      category: "Shopify / Food E-Commerce",
+      stack: ["Shopify Liquid", "JavaScript", "CSS", "JSON", "Brand Design"],
+      image: mogachiRuchImg,
+      description: "Goan-inspired food storefront theme that blends regional storytelling, product collections, and a responsive shopping experience.",
+      link: "",
+      github: "https://github.com/joshua14134/mogachi-ruch-shopify-theme",
     },
   ],
   experiences: [

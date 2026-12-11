@@ -18,25 +18,23 @@ export default function Preloader({
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    const timer1 = setTimeout(() => {
-      setVariant(2);
-    }, 1000);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      setIsVisible(false);
+      onComplete?.();
+      return;
+    }
 
-    const timer2 = setTimeout(() => {
-      setVariant(3);
-    }, 1200);
+    const isCompactDevice = window.matchMedia("(max-width: 767px), (hover: none)").matches;
+    const phaseDelays = isCompactDevice ? [400, 600, 800, 2200] : [1000, 1200, 1400, 2600];
 
-    const timer3 = setTimeout(() => {
-      setVariant(4);
-    }, 1400);
-
+    const timer1 = setTimeout(() => setVariant(2), phaseDelays[0]);
+    const timer2 = setTimeout(() => setVariant(3), phaseDelays[1]);
+    const timer3 = setTimeout(() => setVariant(4), phaseDelays[2]);
     const timer4 = setTimeout(() => {
       setIsVisible(false);
-
-      if (onComplete) {
-        onComplete();
-      }
-    }, 2600);
+      onComplete?.();
+    }, phaseDelays[3]);
 
     return () => {
       clearTimeout(timer1);

@@ -75,7 +75,20 @@ const letterVariants: Variants = {
   },
 };
 
+const STATIC_HERO_QUERY = "(max-width: 767px), (hover: none), (prefers-reduced-motion: reduce)";
+
 export default function App() {
+  const [useStaticHero, setUseStaticHero] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia(STATIC_HERO_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(STATIC_HERO_QUERY);
+    const updateHeroMode = () => setUseStaticHero(mediaQuery.matches);
+    mediaQuery.addEventListener("change", updateHeroMode);
+    return () => mediaQuery.removeEventListener("change", updateHeroMode);
+  }, []);
+
   const { scrollY } = useScroll();
   const heroScale = useTransform(scrollY, [0, 500], [1, 0.94]);
   const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
@@ -365,7 +378,12 @@ export default function App() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[120] bg-black/95 w-screen h-screen backdrop-blur-[45px] flex flex-col justify-between p-6 sm:p-10 md:p-16 select-none overflow-hidden"
+            id="site-mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="fixed inset-0 z-[120] bg-black/95 w-full min-h-screen backdrop-blur-[45px] flex flex-col justify-between p-6 sm:p-10 md:p-16 select-none overflow-y-auto overscroll-contain"
+            style={{ minHeight: "100svh" }}
           >
             {}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-30" />
@@ -447,7 +465,7 @@ export default function App() {
               {}
               <div className="flex items-center gap-4 text-white/60">
                 <a
-                  href="https://github.com/JoshuaColaco"
+                  href={PORTFOLIO_DATA.github}
                   target="_blank"
                   rel="noreferrer"
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-[#FF4D6D]/40 hover:text-[#FF4D6D] transition-all cursor-pointer shadow-md"
@@ -456,7 +474,7 @@ export default function App() {
                   <Github className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://linkedin.com/in/joshuacolaco"
+                  href={PORTFOLIO_DATA.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-[#FF4D6D]/40 hover:text-[#FF4D6D] transition-all cursor-pointer shadow-md"
@@ -465,7 +483,7 @@ export default function App() {
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href="mailto:joshuacolaco321@gmail.com"
+                  href={`mailto:${PORTFOLIO_DATA.email}`}
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-[#FF4D6D]/40 hover:text-[#FF4D6D] transition-all cursor-pointer shadow-md"
                   aria-label="Email Joshua"
                 >
@@ -484,10 +502,20 @@ export default function App() {
         ref={heroRef}
         onMouseMove={handleHeroMouseMove}
         className="relative h-screen w-full flex items-center justify-center overflow-hidden"
+        style={{ height: "100svh" }}
         id="hero"
       >
         <motion.div style={{ scale: videoScale }} className="absolute inset-0 z-0 overflow-hidden">
-          {}
+          {useStaticHero && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 35%, rgba(123, 24, 48, 0.34) 0%, transparent 56%), radial-gradient(ellipse at 78% 66%, rgba(45, 62, 112, 0.18) 0%, transparent 45%), linear-gradient(145deg, #080808 0%, #171012 52%, #050505 100%)",
+              }}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-[#050505]/80 to-[#050505] z-10" />
 
           {}
@@ -496,19 +524,23 @@ export default function App() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,100,0,0.15)_0%,transparent_60%)] z-10 animate-pulse" style={{ animationDuration: "8s" }} />
 
           {}
-          <video
-            key={customVideoUrl || heroVideo || "default-video"}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
-          >
-            <source
-              src={customVideoUrl || heroVideo}
-              type="video/mp4"
-            />
-          </video>
+          {!useStaticHero && (
+            <video
+              key={customVideoUrl || heroVideo || "default-video"}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
+            >
+              <source
+                src={customVideoUrl || heroVideo}
+                type="video/mp4"
+              />
+            </video>
+          )}
         </motion.div>
 
         {}
@@ -692,14 +724,14 @@ export default function App() {
 
       {}
       <section className="px-4 sm:px-6 py-16 md:py-24 max-w-7xl mx-auto relative z-10 font-sans" id="expertise">
-        <div className="text-center mb-20 space-y-3">
+        <div className="text-center mb-12 md:mb-20 space-y-3">
           <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">Tech Ecosystem</h2>
           <p className="font-sans text-base text-on-surface-variant max-w-xl mx-auto">
             Joshua's technical toolkit for building end-to-end intelligent systems, merging high-performance backend pipelines with responsive client architectures.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 lg:gap-6">
           {PORTFOLIO_DATA.skills.map((group, idx) => (
             <motion.div
               key={group.id}
@@ -765,7 +797,7 @@ export default function App() {
       <VisualShowroom />
 
       {/* Interactive underlined Contact Form Section */}
-      <section className="py-24 md:py-32 px-4 sm:px-6 max-w-7xl mx-auto relative z-10" id="contact">
+      <section className="pt-24 pb-36 md:py-32 px-4 sm:px-6 max-w-7xl mx-auto relative z-10" id="contact">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           {/* Left Column - Contact Form (60%) */}
           <div className="lg:col-span-7 space-y-10">
@@ -1092,9 +1124,9 @@ export default function App() {
                 )}
 
                 {}
-                <div className="py-4 flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <span className="text-base sm:text-lg font-bold uppercase text-white/90 block">
+                <div className="py-4 flex items-center justify-between gap-3">
+                  <div className="space-y-0.5 min-w-0 pr-2">
+                    <span className="text-sm sm:text-lg font-bold uppercase text-white/90 block break-words">
                       {PORTFOLIO_DATA.location}
                     </span>
                   </div>
@@ -1136,7 +1168,7 @@ export default function App() {
       </section>
 
       {}
-      <footer className="w-full px-4 sm:px-6 py-12 md:py-16 border-t border-white/5 bg-[#050505]/80 relative z-10">
+      <footer className="w-full px-4 sm:px-6 pt-12 pb-28 md:pt-16 md:pb-24 border-t border-white/5 bg-[#050505]/80 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div className="font-display font-black text-2xl uppercase tracking-tighter text-primary">
             JOSHUA COLACO
@@ -1177,7 +1209,8 @@ export default function App() {
             whileHover={{ y: -3, scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[80] glass-card p-3 rounded-full border border-white/10 hover:border-primary/50 text-white hover:text-primary transition-colors duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] cursor-pointer flex items-center justify-center group"
+            className="fixed right-4 sm:right-6 md:right-8 z-[80] glass-card p-3 rounded-full border border-white/10 hover:border-primary/50 text-white hover:text-primary transition-colors duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] cursor-pointer flex items-center justify-center group"
+            style={{ bottom: useStaticHero ? "calc(6rem + env(safe-area-inset-bottom))" : "2rem" }}
             title="Back to Top"
             aria-label="Back to Top"
           >

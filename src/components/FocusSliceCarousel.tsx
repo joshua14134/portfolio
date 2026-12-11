@@ -165,7 +165,7 @@ export default function FocusSliceCarousel({
                         </a>
                       ) : (
                         <span className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest bg-white/5 border border-white/5 px-3.5 py-2 rounded-xl">
-                          [ OFFLINE / EMBEDDED SYSTEM ]
+                          [ NO PUBLIC PREVIEW ]
                         </span>
                       )}
 
@@ -290,7 +290,7 @@ export default function FocusSliceCarousel({
                           </a>
                         ) : (
                           <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest bg-white/5 px-2 py-1 rounded border border-white/5">
-                            [ OFFLINE ]
+                            [ NO PREVIEW ]
                           </span>
                         )}
 

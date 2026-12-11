@@ -32,27 +32,16 @@ const ROW_2_ITEMS = [
 ];
 
 export default function TechTicker() {
-  const row1Duplicated = [
-    ...ROW_1_ITEMS,
-    ...ROW_1_ITEMS,
-    ...ROW_1_ITEMS,
-    ...ROW_1_ITEMS,
-  ];
-
-  const row2Duplicated = [
-    ...ROW_2_ITEMS,
-    ...ROW_2_ITEMS,
-    ...ROW_2_ITEMS,
-    ...ROW_2_ITEMS,
-  ];
+  const row1Duplicated = [...ROW_1_ITEMS, ...ROW_1_ITEMS];
+  const row2Duplicated = [...ROW_2_ITEMS, ...ROW_2_ITEMS];
 
   return (
-    <div className="relative w-full py-16 bg-[#080808]/80 border-y border-white/5 overflow-hidden select-none my-24 crimson-glow">
-      <div className="absolute inset-y-0 left-0 w-32 bg-linear-to-r from-[#050505] via-[#050505]/70 to-transparent z-10 pointer-events-none" />
+    <div className="relative w-full py-10 sm:py-14 md:py-16 bg-[#080808]/80 border-y border-white/5 overflow-hidden select-none my-12 md:my-24 crimson-glow">
+      <div className="absolute inset-y-0 left-0 w-8 sm:w-16 md:w-32 bg-linear-to-r from-[#050505] via-[#050505]/70 to-transparent z-10 pointer-events-none" />
 
-      <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-l from-[#050505] via-[#050505]/70 to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-8 sm:w-16 md:w-32 bg-linear-to-l from-[#050505] via-[#050505]/70 to-transparent z-10 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 mb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 md:mb-10">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-widest bg-primary-container text-on-primary-container uppercase">
