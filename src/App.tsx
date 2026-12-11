@@ -76,10 +76,14 @@ const letterVariants: Variants = {
 };
 
 const STATIC_HERO_QUERY = "(prefers-reduced-motion: reduce)";
+const MOBILE_HERO_QUERY = "(max-width: 767px), (hover: none)";
 
 export default function App() {
   const [useStaticHero, setUseStaticHero] = useState(() =>
     typeof window !== "undefined" && window.matchMedia(STATIC_HERO_QUERY).matches
+  );
+  const [isMobileHero, setIsMobileHero] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia(MOBILE_HERO_QUERY).matches
   );
 
   useEffect(() => {
@@ -89,6 +93,13 @@ export default function App() {
     return () => mediaQuery.removeEventListener("change", updateHeroMode);
   }, []);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_HERO_QUERY);
+    const updateMobileHero = () => setIsMobileHero(mediaQuery.matches);
+    mediaQuery.addEventListener("change", updateMobileHero);
+    return () => mediaQuery.removeEventListener("change", updateMobileHero);
+  }, []);
+
   const { scrollY } = useScroll();
   const heroScale = useTransform(scrollY, [0, 500], [1, 0.94]);
   const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
@@ -96,6 +107,7 @@ export default function App() {
   const heroY = useTransform(scrollY, [0, 500], [0, 80]);
 
   const heroRef = useRef<HTMLDivElement | null>(null);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const heroMouseX = useMotionValue(0);
   const heroMouseY = useMotionValue(0);
 
@@ -208,6 +220,58 @@ export default function App() {
       if (customImageUrl) URL.revokeObjectURL(customImageUrl);
     };
   }, []);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video || useStaticHero || !isMobileHero) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    let isHeroInView = true;
+    const attemptPlayback = () => {
+      if (!isHeroInView || document.visibilityState !== "visible") return;
+      if (video.ended) video.currentTime = 0;
+      if (video.paused) {
+        void video.play().catch(() => {
+          // Autoplay may be deferred by the browser until the video can play.
+        });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") attemptPlayback();
+    };
+    const handleHeroIntersection = (entries: IntersectionObserverEntry[]) => {
+      isHeroInView = Boolean(entries[0]?.isIntersecting);
+      if (isHeroInView) attemptPlayback();
+      else video.pause();
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(handleHeroIntersection, { threshold: 0.05 })
+        : null;
+    if (observer && heroRef.current) observer.observe(heroRef.current);
+
+    video.addEventListener("canplay", attemptPlayback);
+    video.addEventListener("pause", attemptPlayback);
+    video.addEventListener("ended", attemptPlayback);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", handleVisibilityChange);
+    attemptPlayback();
+
+    return () => {
+      observer?.disconnect();
+      video.removeEventListener("canplay", attemptPlayback);
+      video.removeEventListener("pause", attemptPlayback);
+      video.removeEventListener("ended", attemptPlayback);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", handleVisibilityChange);
+    };
+  }, [customVideoUrl, isMobileHero, useStaticHero]);
 
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -524,12 +588,13 @@ export default function App() {
           {}
           {!useStaticHero && (
             <video
+              ref={heroVideoRef}
               key={customVideoUrl || heroVideo || "default-video"}
               autoPlay
               loop
               muted
               playsInline
-              preload="auto"
+              preload={isMobileHero ? "auto" : "metadata"}
               aria-hidden="true"
               className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
             >
