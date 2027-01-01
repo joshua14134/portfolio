@@ -34,6 +34,14 @@ export interface Internship {
   type: string;
 }
 
+export interface EducationEntry {
+  degree: string;
+  period: string;
+  institution: string;
+  details: string;
+  status: string;
+}
+
 export interface Experience {
   id: string;
   title: string;
@@ -61,7 +69,7 @@ export interface VisitorMessage {
 }
 
 export const PORTFOLIO_DATA = {
-  aboutText: "Currently pursuing a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE). My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures. Alongside that, I work as a Data Analyst Intern at Surya Fintech, segmenting banking customer data across Asia and the Middle East with Google BigQuery, Excel and Alteryx.",
+  aboutText: "Completed a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE), graduating in 2026. My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures. Alongside that, I work as a Data Analyst Intern at Surya Fintech, segmenting banking customer data across Asia and the Middle East with Google BigQuery, Excel and Alteryx.",
   stats: {
     projectsCount: 12,
     liveSitesCount: 5,
@@ -78,19 +86,22 @@ export const PORTFOLIO_DATA = {
   degree: "Bachelor of Engineering (B.E.) in Electronics and Computer Engineering",
   period: "2022 — 2026",
   institution: "Padre Conceicao College of Engineering (PCCE), Verna",
-  details: "Electronics and Computer Engineering, with a focus on computer architecture, embedded systems, software development, and machine learning."
+  details: "Electronics and Computer Engineering, with a focus on computer architecture, embedded systems, software development, and machine learning.",
+  status: "Graduated"
 },
     {
       degree: "Higher Secondary School Certificate (HSSC) — Science",
       period: "2022",
       institution: "Rosary Higher Secondary School",
-      details: "Completed the science stream curriculum in Physics, Chemistry, Mathematics and Computer Science."
+      details: "Completed the science stream curriculum in Physics, Chemistry, Mathematics and Computer Science.",
+      status: "Completed"
     },
     {
       degree: "Secondary School Certificate (SSC)",
       period: "2020",
       institution: "Perpetual Succour Convent High School",
-      details: "Completed secondary schooling with a science and mathematics focus."
+      details: "Completed secondary schooling with a science and mathematics focus.",
+      status: "Completed"
     }
   ],
   projects: [

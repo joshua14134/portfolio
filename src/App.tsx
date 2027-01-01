@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, Github, Linkedin, Mail, MapPin, Check, Menu, X, ArrowUpRight, ArrowUp, CheckCircle2, AlertCircle, Copy, MessageCircle } from "lucide-react";
+import { Sparkles, Github, Linkedin, Mail, MapPin, Check, Menu, X, ArrowUpRight, ArrowUp, CheckCircle2, AlertCircle, Copy, MessageCircle, GraduationCap } from "lucide-react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate, AnimatePresence, type Variants } from "motion/react";
 import { PORTFOLIO_DATA } from "./types";
 import ShaderBackground from "./components/ShaderBackground";
@@ -305,7 +305,6 @@ export default function App() {
   }, [customVideoUrl, isMobileHero, useStaticHero]);
 
   const [contactName, setContactName] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
   const [contactMsg, setContactMsg] = useState("");
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
@@ -313,7 +312,6 @@ export default function App() {
   const [contactMailtoHref, setContactMailtoHref] = useState("");
   const [contactWhatsAppHref, setContactWhatsAppHref] = useState("");
   const [submittedName, setSubmittedName] = useState("");
-  const [submittedEmail, setSubmittedEmail] = useState("");
   const [submittedText, setSubmittedText] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -379,9 +377,9 @@ export default function App() {
 
   // WhatsApp click-to-chat. On mobile this opens the WhatsApp app directly;
   // on desktop it opens WhatsApp Web / the desktop client.
-  const buildWhatsAppLink = (name?: string, email?: string, message?: string) => {
+  const buildWhatsAppLink = (name?: string, message?: string) => {
     const intro = name
-      ? `Hi Joshua! I'm ${name}${email ? ` (${email})` : ""} — I found your portfolio.`
+      ? `Hi Joshua! I'm ${name} — I found your portfolio.`
       : `Hi Joshua! I found your portfolio and would like to connect.`;
     const body = message ? `${intro}\n\n${message}` : intro;
     return `https://wa.me/${PORTFOLIO_DATA.whatsapp}?text=${encodeURIComponent(body)}`;
@@ -390,25 +388,21 @@ export default function App() {
   const isNameValid = contactName.trim().length >= 2;
   const isNameError = contactName.length > 0 && !isNameValid;
 
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim());
-  const isEmailError = contactEmail.length > 0 && !isEmailValid;
-
   const isMsgValid = contactMsg.trim().length >= 10;
   const isMsgError = contactMsg.length > 0 && !isMsgValid;
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isNameValid || !isEmailValid || !isMsgValid || isSubmittingContact) {
+    if (!isNameValid || !isMsgValid || isSubmittingContact) {
       return;
     }
 
     setIsSubmittingContact(true);
 
     const currentName = contactName.trim();
-    const currentEmail = contactEmail.trim();
     const currentMsg = contactMsg.trim();
 
-    const whatsappUrl = buildWhatsAppLink(currentName, currentEmail, currentMsg);
+    const whatsappUrl = buildWhatsAppLink(currentName, currentMsg);
 
     // Best-effort mirror to the server, which optionally forwards an email copy.
     // Never blocks or delays the WhatsApp handoff.
@@ -417,7 +411,6 @@ export default function App() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: currentName,
-        email: currentEmail,
         text: currentMsg,
       }),
     }).catch(() => {
@@ -426,10 +419,8 @@ export default function App() {
 
     setContactWhatsAppHref(whatsappUrl);
     setSubmittedName(currentName);
-    setSubmittedEmail(currentEmail);
     setSubmittedText(currentMsg);
     setContactName("");
-    setContactEmail("");
     setContactMsg("");
     setContactSubmitted(true);
     setIsSubmittingContact(false);
@@ -840,6 +831,41 @@ export default function App() {
       </section>
 
       {}
+      <section className="px-4 sm:px-6 pt-4 pb-16 md:pb-24 max-w-7xl mx-auto relative z-10" id="education">
+        <div className="text-center mb-10 md:mb-14 space-y-2">
+          <span className="font-mono text-[10px] text-secondary uppercase tracking-[0.2em]">Academic Background</span>
+          <h2 className="font-display text-2xl sm:text-3xl font-black uppercase text-white">Education</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {PORTFOLIO_DATA.education.map((edu, idx) => (
+            <motion.div
+              key={edu.degree}
+              initial={{ opacity: 0, y: 35, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
+              className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 transition-colors duration-300 hover:border-primary/40 hover:bg-white/[0.04]"
+            >
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl border border-primary/30 bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <span className="font-mono text-[8.5px] uppercase tracking-wider text-primary border border-primary/30 rounded-full px-2.5 py-1 whitespace-nowrap shrink-0">
+                  {edu.status}
+                </span>
+              </div>
+
+              <div className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider mb-1.5">{edu.period}</div>
+              <h3 className="text-sm sm:text-[15px] font-bold uppercase text-white leading-snug mb-2">{edu.degree}</h3>
+              <p className="font-mono text-[9.5px] text-secondary uppercase tracking-wider leading-relaxed mb-3">{edu.institution}</p>
+              <p className="text-xs text-on-surface-variant leading-relaxed mt-auto">{edu.details}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {}
       <section className="px-4 sm:px-6 py-16 md:py-24 max-w-7xl mx-auto relative z-10 font-sans" id="expertise">
         <div className="text-center mb-12 md:mb-20 space-y-3">
           <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">Tech Ecosystem</h2>
@@ -955,7 +981,7 @@ export default function App() {
 
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
-                    href={contactWhatsAppHref || buildWhatsAppLink(submittedName, submittedEmail, submittedText)}
+                    href={contactWhatsAppHref || buildWhatsAppLink(submittedName, submittedText)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-5 py-2.5 rounded-full bg-[#25D366] text-black hover:bg-white font-mono text-xs uppercase tracking-wider font-bold transition-all duration-300 flex items-center gap-2 decoration-none cursor-pointer shadow-[0_4px_14px_rgba(37,211,102,0.3)]"
@@ -966,7 +992,7 @@ export default function App() {
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(
-                        `Hi Joshua! I'm ${submittedName} (${submittedEmail}) — I found your portfolio.\n\n${submittedText}`
+                        `Hi Joshua! I'm ${submittedName} — I found your portfolio.\n\n${submittedText}`
                       );
                       setCopiedEmail(true);
                       setTimeout(() => setCopiedEmail(false), 3000);
@@ -1083,59 +1109,6 @@ export default function App() {
                     )}
                   </div>
 
-                  {}
-                  <div className="relative">
-                    <input
-                      type="email"
-                      required
-                      disabled={isSubmittingContact}
-                      value={contactEmail}
-                      onChange={(e) => setContactEmail(e.target.value)}
-                      placeholder="EMAIL ADDRESS"
-                      className={`w-full bg-transparent border-0 border-b py-3 pl-0 pr-8 font-mono text-xs focus:ring-0 transition-colors text-white placeholder-neutral-500 disabled:opacity-50 ${
-                        isEmailError
-                          ? "border-rose-500 focus:border-rose-500"
-                          : isEmailValid
-                          ? "border-emerald-500/60 focus:border-emerald-400"
-                          : "border-white/10 focus:border-primary"
-                      }`}
-                    />
-                    <div className="absolute right-0 top-3 flex items-center pointer-events-none">
-                      <AnimatePresence mode="wait">
-                        {isEmailValid && (
-                          <motion.div
-                            key="email-success"
-                            initial={{ opacity: 0, scale: 0.5, rotate: -20 }}
-                            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                            exit={{ opacity: 0, scale: 0.5 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          </motion.div>
-                        )}
-                        {isEmailError && (
-                          <motion.div
-                            key="email-error"
-                            initial={{ opacity: 0, scale: 0.5, rotate: 20 }}
-                            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                            exit={{ opacity: 0, scale: 0.5 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <AlertCircle className="w-4 h-4 text-rose-500" />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                    {isEmailError && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="font-mono text-[9px] text-rose-400 mt-1"
-                      >
-                        Please enter a valid email address.
-                      </motion.p>
-                    )}
-                  </div>
 
                   {}
                   <div className="relative">
@@ -1195,7 +1168,7 @@ export default function App() {
 
                 <button
                   type="submit"
-                  disabled={isSubmittingContact || !isNameValid || !isEmailValid || !isMsgValid}
+                  disabled={isSubmittingContact || !isNameValid || !isMsgValid}
                   className="h-12 px-8 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-mono font-bold uppercase tracking-widest text-[10px] rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,211,102,0.45)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {!isSubmittingContact && <MessageCircle className="w-3.5 h-3.5" />}
@@ -1255,26 +1228,11 @@ export default function App() {
                 </a>
 
                 {}
-                {PORTFOLIO_DATA.phone && (
-                  <a
-                    href={`tel:${PORTFOLIO_DATA.phone}`}
-                    className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/1"
-                  >
-                    <div className="space-y-0.5 min-w-0 pr-4">
-                      <span className="font-mono text-[9px] text-primary uppercase tracking-wider block">Phone</span>
-                      <span className="text-base sm:text-lg font-bold uppercase text-white group-hover/item:text-primary transition-colors block whitespace-nowrap">
-                        {PORTFOLIO_DATA.phone}
-                      </span>
-                    </div>
-                    <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 group-hover/item:border-primary group-hover/item:text-primary transition-all duration-300 shrink-0">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                  </a>
-                )}
-
-                {}
                 <div className="py-4 flex items-center justify-between gap-3">
                   <div className="space-y-0.5 min-w-0 pr-2">
+                    <span className="font-mono text-[9px] text-primary uppercase tracking-wider block">
+                      Location
+                    </span>
                     <span className="text-sm sm:text-lg font-bold uppercase text-white/90 block wrap-break-word">
                       {PORTFOLIO_DATA.location}
                     </span>
