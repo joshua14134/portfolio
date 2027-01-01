@@ -249,15 +249,6 @@ export const PORTFOLIO_DATA = {
       type: "Remote / Fintech Analytics",
     },
     {
-  id: "cur-explore",
-  title: "Exploring & Building",
-  company: "PCCE Verna",
-  period: "2026",
-  description: "Continuing to build and strengthen my skills in Machine Learning, Cloud technologies, and Full-Stack development through hands-on projects and practical learning.",
-  icon: "rocket_launch",
-  type: "Personal & Technical Development",
-},
-    {
   id: "ifb-wash",
   title: "R&D Test Laboratory Intern",
   company: "IFB Washing Machine Plant, Goa",
