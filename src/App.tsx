@@ -859,7 +859,9 @@ export default function App() {
               <div className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider mb-1.5">{edu.period}</div>
               <h3 className="text-sm sm:text-[15px] font-bold uppercase text-white leading-snug mb-2">{edu.degree}</h3>
               <p className="font-mono text-[9.5px] text-secondary uppercase tracking-wider leading-relaxed mb-3">{edu.institution}</p>
-              <p className="text-xs text-on-surface-variant leading-relaxed mt-auto">{edu.details}</p>
+              {edu.details && (
+                <p className="text-xs text-on-surface-variant leading-relaxed mt-auto">{edu.details}</p>
+              )}
             </motion.div>
           ))}
         </div>

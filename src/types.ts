@@ -93,14 +93,14 @@ export const PORTFOLIO_DATA = {
       degree: "Higher Secondary School Certificate (HSSC) — Science",
       period: "2022",
       institution: "Rosary Higher Secondary School",
-      details: "Completed the science stream curriculum in Physics, Chemistry, Mathematics and Computer Science.",
+      details: "",
       status: "Completed"
     },
     {
       degree: "Secondary School Certificate (SSC)",
       period: "2020",
       institution: "Perpetual Succour Convent High School",
-      details: "Completed secondary schooling with a science and mathematics focus.",
+      details: "",
       status: "Completed"
     }
   ],
