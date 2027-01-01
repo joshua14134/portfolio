@@ -41,8 +41,8 @@ export default function FocusSliceCarousel({
                 onClick={() => setActiveIndex(idx)}
                 onMouseEnter={() => setActiveIndex(idx)}
                 animate={{
-                  flexGrow: isActive ? 12 : 2,
-                  minWidth: isActive ? "45%" : "7%",
+                  flexGrow: isActive ? 9 : 1,
+                  minWidth: 0,
                 }}
                 transition={{
                   type: "spring",
@@ -64,18 +64,21 @@ export default function FocusSliceCarousel({
                     className="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                       filter: isActive
-                        ? "brightness(0.38) scale(1.02)"
-                        : "brightness(0.22) grayscale(0.55)",
+                        ? "brightness(0.28) scale(1.02)"
+                        : "brightness(0.18) grayscale(0.55)",
                     }}
                     referrerPolicy="no-referrer"
                   />
 
                   <div
-                    className={`absolute inset-0 transition-opacity duration-500 bg-linear-to-t from-black via-black/40 to-transparent ${
-                      isActive
-                        ? "opacity-100"
-                        : "opacity-80"
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive ? "opacity-100" : "opacity-80"
                     }`}
+                    style={{
+                      backgroundImage: isActive
+                        ? "linear-gradient(to top, #000 0%, #000 42%, rgba(0,0,0,0.78) 62%, rgba(0,0,0,0.12) 100%)"
+                        : "linear-gradient(to top, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%)",
+                    }}
                   />
                 </div>
 
@@ -89,7 +92,7 @@ export default function FocusSliceCarousel({
                       className="absolute inset-0 flex flex-col items-center justify-between py-10 z-20 pointer-events-none"
                     >
                       <span className="font-mono text-sm text-primary/70 font-bold">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
 
                       <div className="writing-mode-vertical-rl transform rotate-180 font-display text-sm font-extrabold uppercase tracking-widest text-white/50 group-hover:text-white transition-colors">
@@ -113,7 +116,7 @@ export default function FocusSliceCarousel({
                   >
                     <div className="font-mono text-xs text-white/50 bg-black/50 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/5 uppercase tracking-wider flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                      CHRONICLE 0{idx + 1}
+                      CHRONICLE {String(idx + 1).padStart(2, "0")}
                     </div>
 
                     <span className="font-mono text-xs text-white/40 uppercase tracking-wider">
@@ -224,14 +227,21 @@ export default function FocusSliceCarousel({
                     referrerPolicy="no-referrer"
                   />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage: isActive
+                        ? "linear-gradient(to top, #000 0%, #000 45%, rgba(0,0,0,0.75) 70%, rgba(0,0,0,0.15) 100%)"
+                        : "linear-gradient(to right, #000 0%, rgba(0,0,0,0.88) 45%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.18) 100%)",
+                    }}
+                  />
                 </div>
 
                 {!isActive ? (
                   <div className="absolute inset-0 px-6 flex items-center justify-between z-10">
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-xs text-primary font-bold">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
 
                       <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-white">
@@ -247,7 +257,7 @@ export default function FocusSliceCarousel({
                   <div className="absolute inset-0 p-6 flex flex-col justify-between z-10">
                     <div className="flex justify-between items-start">
                       <span className="font-mono text-[9px] text-white/50 bg-black/50 px-2.5 py-0.5 rounded-full border border-white/5 uppercase">
-                        CHRONICLE 0{idx + 1}
+                        CHRONICLE {String(idx + 1).padStart(2, "0")}
                       </span>
 
                       <span className="font-mono text-[9px] text-white/40 uppercase">

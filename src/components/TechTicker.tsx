@@ -20,6 +20,8 @@ const ROW_1_ITEMS = [
   { name: "Deep Learning", icon: Brain, desc: "Intelligence layer" },
   { name: "Three.js", icon: Cpu, desc: "Spatial 3D graphics" },
   { name: "Express", icon: Workflow, desc: "API Orchestration" },
+  { name: "Google BigQuery", icon: Database, desc: "Data warehouse" },
+  { name: "Alteryx", icon: Layers, desc: "Analytics automation" },
 ];
 
 const ROW_2_ITEMS = [
@@ -29,6 +31,8 @@ const ROW_2_ITEMS = [
   { name: "ESP32 IoT", icon: Cpu, desc: "Physical computing" },
   { name: "YOLOv8", icon: Eye, desc: "Computer vision" },
   { name: "Docker & Cloud", icon: Shield, desc: "Secure containers" },
+  { name: "Excel Analytics", icon: Laptop, desc: "Segmentation & reports" },
+  { name: "Supabase", icon: Database, desc: "Auth & Postgres" },
 ];
 
 export default function TechTicker() {

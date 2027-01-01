@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, Github, Linkedin, Mail, MapPin, Check, Menu, X, ArrowUpRight, ArrowUp, CheckCircle2, AlertCircle, Copy } from "lucide-react";
+import { Sparkles, Github, Linkedin, Mail, MapPin, Check, Menu, X, ArrowUpRight, ArrowUp, CheckCircle2, AlertCircle, Copy, MessageCircle } from "lucide-react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate, AnimatePresence, type Variants } from "motion/react";
-import { PORTFOLIO_DATA, VisitorMessage } from "./types";
+import { PORTFOLIO_DATA } from "./types";
 import ShaderBackground from "./components/ShaderBackground";
 import NavigationDock from "./components/NavigationDock";
 import ModernNavbar from "./components/ModernNavbar";
@@ -15,6 +15,7 @@ import Preloader from "./components/Preloader";
 import VisualShowroom from "./components/VisualShowroom";
 import joshuaPortrait from "./assets/images/profile/joshua_colaco_portrait.jpg";
 import heroVideo from "./assets/videos/hero_background.mp4";
+import heroPoster from "./assets/images/hero_poster.jpg";
 import resumePdf from "./assets/resume/Joshua_Colaco_Resume.pdf";
 
 const containerVariants: Variants = {
@@ -85,6 +86,7 @@ export default function App() {
   const [isMobileHero, setIsMobileHero] = useState(() =>
     typeof window !== "undefined" && window.matchMedia(MOBILE_HERO_QUERY).matches
   );
+  const [heroVideoBlocked, setHeroVideoBlocked] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(STATIC_HERO_QUERY);
@@ -223,7 +225,7 @@ export default function App() {
 
   useEffect(() => {
     const video = heroVideoRef.current;
-    if (!video || useStaticHero || !isMobileHero) return;
+    if (!video) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -231,14 +233,28 @@ export default function App() {
     video.loop = true;
 
     let isHeroInView = true;
-    const attemptPlayback = () => {
-      if (!isHeroInView || document.visibilityState !== "visible") return;
+    let disposed = false;
+
+    const startPlayback = () => {
+      if (disposed) return;
       if (video.ended) video.currentTime = 0;
-      if (video.paused) {
-        void video.play().catch(() => {
-          // Autoplay may be deferred by the browser until the video can play.
-        });
+      if (!video.paused) {
+        setHeroVideoBlocked(false);
+        return;
       }
+      const attempt = video.play();
+      if (attempt && typeof attempt.then === "function") {
+        attempt
+          .then(() => setHeroVideoBlocked(false))
+          .catch(() => setHeroVideoBlocked(true));
+      }
+    };
+
+    // Autoplay only when the user has not asked for reduced motion.
+    const attemptPlayback = () => {
+      if (useStaticHero) return;
+      if (!isHeroInView || document.visibilityState !== "visible") return;
+      startPlayback();
     };
 
     const handleVisibilityChange = () => {
@@ -256,17 +272,32 @@ export default function App() {
         : null;
     if (observer && heroRef.current) observer.observe(heroRef.current);
 
+    // iOS Low Power Mode and Android Data Saver refuse autoplay outright.
+    // A real user gesture unlocks playback, so retry on the first interaction.
+    const gestureEvents = ["pointerdown", "touchstart", "click", "keydown"] as const;
+    const handleGesture = () => {
+      startPlayback();
+    };
+    const gestureTarget: HTMLElement | Document = heroRef.current ?? document;
+    gestureEvents.forEach((event) =>
+      gestureTarget.addEventListener(event, handleGesture, { passive: true })
+    );
+
     video.addEventListener("canplay", attemptPlayback);
-    video.addEventListener("pause", attemptPlayback);
+    video.addEventListener("loadeddata", attemptPlayback);
     video.addEventListener("ended", attemptPlayback);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("pageshow", handleVisibilityChange);
     attemptPlayback();
 
     return () => {
+      disposed = true;
       observer?.disconnect();
+      gestureEvents.forEach((event) =>
+        gestureTarget.removeEventListener(event, handleGesture)
+      );
       video.removeEventListener("canplay", attemptPlayback);
-      video.removeEventListener("pause", attemptPlayback);
+      video.removeEventListener("loadeddata", attemptPlayback);
       video.removeEventListener("ended", attemptPlayback);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("pageshow", handleVisibilityChange);
@@ -278,11 +309,13 @@ export default function App() {
   const [contactMsg, setContactMsg] = useState("");
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactDelivered, setContactDelivered] = useState(false);
+  const [contactMailtoHref, setContactMailtoHref] = useState("");
+  const [contactWhatsAppHref, setContactWhatsAppHref] = useState("");
   const [submittedName, setSubmittedName] = useState("");
   const [submittedEmail, setSubmittedEmail] = useState("");
   const [submittedText, setSubmittedText] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [messages, setMessages] = useState<VisitorMessage[]>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -291,21 +324,6 @@ export default function App() {
       textareaRef.current.style.height = `${Math.max(72, textareaRef.current.scrollHeight)}px`;
     }
   }, [contactMsg]);
-
-  useEffect(() => {
-    async function fetchMessages() {
-      try {
-        const res = await fetch("/api/contact");
-        if (res.ok) {
-          const data = await res.json();
-          setMessages(data.messages || []);
-        }
-      } catch (err) {
-        console.error("Failed to load messages", err);
-      }
-    }
-    fetchMessages();
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -359,6 +377,16 @@ export default function App() {
     }
   };
 
+  // WhatsApp click-to-chat. On mobile this opens the WhatsApp app directly;
+  // on desktop it opens WhatsApp Web / the desktop client.
+  const buildWhatsAppLink = (name?: string, email?: string, message?: string) => {
+    const intro = name
+      ? `Hi Joshua! I'm ${name}${email ? ` (${email})` : ""} — I found your portfolio.`
+      : `Hi Joshua! I found your portfolio and would like to connect.`;
+    const body = message ? `${intro}\n\n${message}` : intro;
+    return `https://wa.me/${PORTFOLIO_DATA.whatsapp}?text=${encodeURIComponent(body)}`;
+  };
+
   const isNameValid = contactName.trim().length >= 2;
   const isNameError = contactName.length > 0 && !isNameValid;
 
@@ -375,46 +403,39 @@ export default function App() {
     }
 
     setIsSubmittingContact(true);
-    const currentName = contactName;
-    const currentEmail = contactEmail;
-    const currentMsg = contactMsg;
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: currentName,
-          email: currentEmail,
-          text: currentMsg,
-        }),
-      });
+    const currentName = contactName.trim();
+    const currentEmail = contactEmail.trim();
+    const currentMsg = contactMsg.trim();
 
-      if (res.ok) {
-        const data = await res.json();
-        setMessages(data.messages || []);
-      }
-    } catch (err) {
-      console.error("Failed to submit contact form to API", err);
-    } finally {
+    const whatsappUrl = buildWhatsAppLink(currentName, currentEmail, currentMsg);
 
-      const mailtoUrl = `mailto:${PORTFOLIO_DATA.email}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${currentName}`
-      )}&body=${encodeURIComponent(
-        `Name: ${currentName}\nEmail: ${currentEmail}\n\nMessage:\n${currentMsg}`
-      )}`;
+    // Best-effort mirror to the server, which optionally forwards an email copy.
+    // Never blocks or delays the WhatsApp handoff.
+    void fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: currentName,
+        email: currentEmail,
+        text: currentMsg,
+      }),
+    }).catch(() => {
+      /* the chat still opens even if this call fails */
+    });
 
-      window.location.href = mailtoUrl;
+    setContactWhatsAppHref(whatsappUrl);
+    setSubmittedName(currentName);
+    setSubmittedEmail(currentEmail);
+    setSubmittedText(currentMsg);
+    setContactName("");
+    setContactEmail("");
+    setContactMsg("");
+    setContactSubmitted(true);
+    setIsSubmittingContact(false);
 
-      setSubmittedName(currentName);
-      setSubmittedEmail(currentEmail);
-      setSubmittedText(currentMsg);
-      setContactName("");
-      setContactEmail("");
-      setContactMsg("");
-      setContactSubmitted(true);
-      setIsSubmittingContact(false);
-    }
+    // Hand off to WhatsApp with the message pre-filled.
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -586,23 +607,56 @@ export default function App() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,100,0,0.15)_0%,transparent_60%)] z-10 animate-pulse" style={{ animationDuration: "8s" }} />
 
           {}
-          {!useStaticHero && (
-            <video
-              ref={heroVideoRef}
-              key={customVideoUrl || heroVideo || "default-video"}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload={isMobileHero ? "auto" : "metadata"}
-              aria-hidden="true"
-              className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
+          <video
+            ref={(el) => {
+              heroVideoRef.current = el;
+              if (el) {
+                // These must be set before the browser starts loading,
+                // otherwise iOS Safari and Android Chrome refuse to autoplay.
+                el.muted = true;
+                el.defaultMuted = true;
+                el.playsInline = true;
+                el.setAttribute("playsinline", "");
+                el.setAttribute("webkit-playsinline", "");
+              }
+            }}
+            key={customVideoUrl || heroVideo || "default-video"}
+            autoPlay={!useStaticHero}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster={heroPoster}
+            disablePictureInPicture
+            controls={false}
+            aria-hidden="true"
+            className="w-full h-full object-cover saturate-150 brightness-75 opacity-90"
+          >
+            <source
+              src={customVideoUrl || heroVideo}
+              type="video/mp4"
+            />
+          </video>
+
+          {}
+          {(heroVideoBlocked || useStaticHero) && (
+            <button
+              type="button"
+              onClick={() => {
+                const v = heroVideoRef.current;
+                if (!v) return;
+                v.play()
+                  .then(() => setHeroVideoBlocked(false))
+                  .catch(() => setHeroVideoBlocked(true));
+              }}
+              className="absolute bottom-24 right-4 sm:bottom-28 sm:right-8 z-30 flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-2 font-mono text-[9px] font-bold uppercase tracking-widest text-white backdrop-blur-md transition-colors hover:border-primary hover:text-primary cursor-pointer"
+              aria-label="Play background video"
             >
-              <source
-                src={customVideoUrl || heroVideo}
-                type="video/mp4"
-              />
-            </video>
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] text-black">
+                &#9654;
+              </span>
+              Tap to play
+            </button>
           )}
         </motion.div>
 
@@ -641,12 +695,12 @@ export default function App() {
               ))}
             </motion.h1>
             <motion.p
-              className="font-mono text-[10px] sm:text-xs md:text-sm text-primary uppercase tracking-[0.2em] opacity-90 max-w-2xl mx-auto leading-relaxed block px-4"
+              className="font-mono text-[10px] sm:text-xs md:text-sm text-primary uppercase tracking-[0.2em] opacity-90 max-w-5xl mx-auto leading-relaxed block px-4"
               variants={subtitleContainerVariants}
               initial="hidden"
               animate="visible"
             >
-              {"Full-Stack Developer | Software Engineer | Embedded Systems Enthusiast".split(" ").map((word, wordIdx, wordsArray) => (
+              {"Data Analyst · Full-Stack Developer · Software Engineer · Embedded Systems Enthusiast".split(" ").map((word, wordIdx, wordsArray) => (
                 <span key={wordIdx} className="inline-block whitespace-nowrap">
                   {word.split("").map((char, charIdx) => (
                     <motion.span
@@ -790,11 +844,11 @@ export default function App() {
         <div className="text-center mb-12 md:mb-20 space-y-3">
           <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">Tech Ecosystem</h2>
           <p className="font-sans text-base text-on-surface-variant max-w-xl mx-auto">
-            Joshua's technical toolkit for building end-to-end intelligent systems, merging high-performance backend pipelines with responsive client architectures.
+            Joshua's technical toolkit for building end-to-end intelligent systems, merging high-performance backend pipelines with responsive client architectures — now extended with data analytics in Google BigQuery, Excel and Alteryx.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {PORTFOLIO_DATA.skills.map((group, idx) => (
             <motion.div
               key={group.id}
@@ -811,7 +865,7 @@ export default function App() {
               className="glass-card p-4 sm:p-6 rounded-xl border border-white/5 flex flex-col justify-between cursor-pointer"
             >
               <div className="mb-6 text-primary flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase opacity-50 font-bold">STACK</span>
+                <span className="font-mono text-[10px] uppercase opacity-50 font-bold">STACK {String(idx + 1).padStart(2, "0")}</span>
                 <Sparkles className="w-4 h-4 text-primary animate-pulse" />
               </div>
               <div className="space-y-2">
@@ -869,7 +923,7 @@ export default function App() {
                 LET'S CONNECT
               </h2>
               <p className="font-sans text-sm sm:text-base text-neutral-400 max-w-lg leading-relaxed">
-                Have an exciting project in mind or looking to bring full-stack systems expertise to your organization? Feel free to drop a message!
+                Have an exciting project in mind, or looking to bring full-stack or data analytics expertise to your organization? Drop a message — it opens straight into a WhatsApp chat with me.
               </p>
             </div>
 
@@ -880,31 +934,39 @@ export default function App() {
                     <Check className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-bold uppercase text-white tracking-wider text-base">Message Sent & Email Prepared!</h5>
-                    <span className="font-mono text-[10px] text-primary uppercase tracking-widest block">Recipient: {PORTFOLIO_DATA.email}</span>
+                    <h5 className="font-bold uppercase text-white tracking-wider text-base">
+                      WhatsApp Chat Opened
+                    </h5>
+                    <span className="font-mono text-[10px] text-primary uppercase tracking-widest block">
+                      Chatting with {PORTFOLIO_DATA.phone}
+                    </span>
                   </div>
                 </div>
 
                 <p className="text-sm text-neutral-300 leading-relaxed">
-                  Thank you for reaching out, <span className="text-primary font-bold font-mono">{submittedName}</span>! Your message was saved to the live portal feed and your email client was opened to send directly to <span className="text-white font-mono">{PORTFOLIO_DATA.email}</span>.
+                  Thanks, <span className="text-primary font-bold font-mono">{submittedName}</span>! WhatsApp should
+                  have opened in a new tab with your message already written out — just hit send to start the chat
+                  with Joshua on <span className="text-white font-mono">{PORTFOLIO_DATA.phone}</span>.
+                </p>
+
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  Nothing opened? Some browsers block pop-ups. Use the button below — the same message is ready to go.
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
-                    href={`mailto:${PORTFOLIO_DATA.email}?subject=${encodeURIComponent(
-                      `Portfolio Inquiry from ${submittedName}`
-                    )}&body=${encodeURIComponent(
-                      `Name: ${submittedName}\nEmail: ${submittedEmail}\n\nMessage:\n${submittedText}`
-                    )}`}
-                    className="px-5 py-2.5 rounded-full bg-primary text-white hover:bg-white hover:text-black font-mono text-xs uppercase tracking-wider font-bold transition-all duration-300 flex items-center gap-2 decoration-none cursor-pointer shadow-[0_4px_14px_rgba(220,20,60,0.3)]"
+                    href={contactWhatsAppHref || buildWhatsAppLink(submittedName, submittedEmail, submittedText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#25D366] text-black hover:bg-white font-mono text-xs uppercase tracking-wider font-bold transition-all duration-300 flex items-center gap-2 decoration-none cursor-pointer shadow-[0_4px_14px_rgba(37,211,102,0.3)]"
                   >
-                    <Mail className="w-3.5 h-3.5" /> Open Email Client
+                    <MessageCircle className="w-3.5 h-3.5" /> Open WhatsApp
                   </a>
 
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(
-                        `To: ${PORTFOLIO_DATA.email}\nSubject: Portfolio Inquiry from ${submittedName}\n\nName: ${submittedName}\nEmail: ${submittedEmail}\n\nMessage:\n${submittedText}`
+                        `Hi Joshua! I'm ${submittedName} (${submittedEmail}) — I found your portfolio.\n\n${submittedText}`
                       );
                       setCopiedEmail(true);
                       setTimeout(() => setCopiedEmail(false), 3000);
@@ -917,7 +979,7 @@ export default function App() {
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-neutral-400" /> Copy Email Details
+                        <Copy className="w-3.5 h-3.5 text-neutral-400" /> Copy Message
                       </>
                     )}
                   </button>
@@ -925,7 +987,10 @@ export default function App() {
 
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between">
                   <button
-                    onClick={() => setContactSubmitted(false)}
+                    onClick={() => {
+                      setContactSubmitted(false);
+                      setContactDelivered(false);
+                    }}
                     className="text-xs text-primary-container hover:text-[#ff5e00] font-mono uppercase tracking-wider bg-transparent border-0 cursor-pointer transition-colors duration-300 flex items-center gap-1"
                   >
                     Send another message &rarr;
@@ -1131,9 +1196,10 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={isSubmittingContact || !isNameValid || !isEmailValid || !isMsgValid}
-                  className="h-12 px-8 bg-primary-container hover:bg-[#ff5e00] text-white font-mono font-bold uppercase tracking-widest text-[10px] rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,20,60,0.4)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-12 px-8 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-mono font-bold uppercase tracking-widest text-[10px] rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,211,102,0.45)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {isSubmittingContact ? "Sending..." : "Send Message"}
+                  {!isSubmittingContact && <MessageCircle className="w-3.5 h-3.5" />}
+                  {isSubmittingContact ? "Opening WhatsApp..." : "Send on WhatsApp"}
                 </button>
               </form>
             )}
@@ -1159,12 +1225,32 @@ export default function App() {
                 >
                   <div className="space-y-0.5 min-w-0 pr-4">
                     <span className="font-mono text-[9px] text-primary uppercase tracking-wider block">Email</span>
-                    <span className="text-base sm:text-lg font-bold uppercase text-white group-hover/item:text-primary transition-colors block truncate whitespace-nowrap">
+                    <span className="text-sm sm:text-base font-bold uppercase text-white group-hover/item:text-primary transition-colors block break-all">
                       {PORTFOLIO_DATA.email}
                     </span>
                   </div>
                   <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 group-hover/item:border-primary group-hover/item:text-primary transition-all duration-300 shrink-0">
                     <ArrowUpRight className="w-4 h-4" />
+                  </div>
+                </a>
+
+                {}
+                <a
+                  href={buildWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-4 flex items-center justify-between group/item transition-colors hover:bg-white/1"
+                >
+                  <div className="space-y-0.5 min-w-0 pr-4">
+                    <span className="font-mono text-[9px] text-[#25D366] uppercase tracking-wider block">
+                      WhatsApp
+                    </span>
+                    <span className="text-base sm:text-lg font-bold uppercase text-white group-hover/item:text-[#25D366] transition-colors block whitespace-nowrap">
+                      {PORTFOLIO_DATA.phone}
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 flex items-center justify-center text-[#25D366] group-hover/item:bg-[#25D366] group-hover/item:text-black group-hover/item:border-[#25D366] transition-all duration-300 shrink-0">
+                    <MessageCircle className="w-4 h-4" />
                   </div>
                 </a>
 
@@ -1203,9 +1289,19 @@ export default function App() {
             {}
             <div className="glass-card p-5 rounded-2xl border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <span className="text-sm font-bold text-white uppercase tracking-tight">Digital Presence</span>
+                <span className="text-sm font-bold text-white uppercase tracking-tight whitespace-nowrap shrink-0">Digital Presence</span>
               </div>
-              <div className="flex gap-2.5">
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={buildWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-[#25D366]/15 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] rounded-xl text-xs font-bold uppercase text-[#25D366] hover:text-black transition-all duration-200 flex items-center gap-1.5 group"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+                </a>
                 <a
                   href={PORTFOLIO_DATA.github}
                   target="_blank"

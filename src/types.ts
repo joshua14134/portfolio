@@ -1,3 +1,7 @@
+import empathyFoundationImg from "./assets/images/projects/empathy_foundation.jpg";
+import speedDetectorImg from "./assets/images/projects/speed_detector_arduino.jpg";
+import supercarStoreImg from "./assets/images/projects/supercar_php_store.jpg";
+import ic741TesterImg from "./assets/images/projects/ic741_tester.jpg";
 import goaLuxeImg from "./assets/images/projects/goa_luxe.jpg";
 import aiChatbotImg from "./assets/images/projects/ai_chatbot_interface.jpg";
 import colacoHutImg from "./assets/images/projects/colaco_hut.jpg";
@@ -57,15 +61,17 @@ export interface VisitorMessage {
 }
 
 export const PORTFOLIO_DATA = {
-  aboutText: "Currently pursuing a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE). My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures.",
+  aboutText: "Currently pursuing a B.E. in Electronics & Computer Engineering at Padre Conceicao College of Engineering (PCCE). My core philosophy is architectural clarity: merging hardware sensors (like ESP32 and YOLO modules) with state-of-the-art server components and robust backend architectures. Alongside that, I work as a Data Analyst Intern at Surya Fintech, segmenting banking customer data across Asia and the Middle East with Google BigQuery, Excel and Alteryx.",
   stats: {
-    projectsCount: 8,
-    liveSitesCount: 4,
+    projectsCount: 12,
+    liveSitesCount: 5,
   },
   github: "https://github.com/joshua14134",
   linkedin: "https://www.linkedin.com/in/joshua-colaco-b8927325a/",
   email: "joshuacolaco321@gmail.com",
   phone: "+918421009736",
+  // Digits only, with country code, no "+" or spaces — used for wa.me links.
+  whatsapp: "918421009736",
   location: "Velim, Salcete, Goa, India",
   education: [
     {
@@ -75,16 +81,33 @@ export const PORTFOLIO_DATA = {
   details: "Electronics and Computer Engineering, with a focus on computer architecture, embedded systems, software development, and machine learning."
 },
     {
-      degree: "Higher Secondary School Certificate (Science)",
-      period: "2020 — 2022",
-      institution: "Loyola Higher Secondary School, Margao",
-      details: "Completed core science curriculum with specialization in Physics, Chemistry, Mathematics, and Computer Science."
+      degree: "Higher Secondary School Certificate (HSSC) — Science",
+      period: "2022",
+      institution: "Rosary Higher Secondary School",
+      details: "Completed the science stream curriculum in Physics, Chemistry, Mathematics and Computer Science."
+    },
+    {
+      degree: "Secondary School Certificate (SSC)",
+      period: "2020",
+      institution: "Perpetual Succour Convent High School",
+      details: "Completed secondary schooling with a science and mathematics focus."
     }
   ],
   projects: [
     {
-      id: "goa-luxe",
+      id: "empathy-foundation",
       index: "01",
+      title: "Empathy Foundation UK",
+      category: "Client Website / Charity",
+      stack: ["React", "Vite", "Tailwind CSS", "Supabase", "Vercel"],
+      image: empathyFoundationImg,
+      description: "Live website for Empathy Foundation UK, a grassroots women's support charity — support information, events, gallery and contact — with an owner dashboard to publish, edit and feature events and manage gallery photos, plus a serverless contact form with spam protection.",
+      link: "https://www.empathyfoundation.org.uk/",
+      github: "",
+    },
+    {
+      id: "goa-luxe",
+      index: "02",
       title: "Goa Luxe",
       category: "Full Stack Web Application",
       stack: ["React", "TypeScript", "Express", "Prisma", "MySQL", "Gemini AI"],
@@ -95,7 +118,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "ai-chatbot",
-      index: "02",
+      index: "03",
       title: "AI Chatbot Platform",
       category: "AI Systems",
       stack: ["React", "FastAPI", "MySQL", "Prisma", "Groq AI", "LLMs"],
@@ -106,7 +129,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "colaco-hut",
-      index: "03",
+      index: "04",
       title: "The Colaco Hut",
       category: "Full Stack Web Application",
       stack: ["React", "TypeScript", "Express", "Prisma", "MySQL"],
@@ -117,7 +140,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "ourpeople",
-      index: "04",
+      index: "05",
       title: "OurPeople",
       category: "Web Platform",
       stack: ["React", "TypeScript", "Node.js", "Express", "Database Systems"],
@@ -128,7 +151,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "vr-studio",
-      index: "05",
+      index: "06",
       title: "VR Car Customization",
       category: "VR / Unity",
       stack: ["Unity", "C#", "XR Toolkit", "VR Interaction", "3D Design"],
@@ -139,7 +162,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "guardian-walk",
-      index: "06",
+      index: "07",
       title: "GuardianWalk",
       category: "Hardware / AI",
       stack: ["ESP32-CAM", "C++", "Python", "YOLOv8", "Flask", "Haptic Feedback"],
@@ -150,7 +173,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "styleiq-shopify-theme",
-      index: "07",
+      index: "08",
       title: "STYLEIQ",
       category: "Shopify / Fashion E-Commerce",
       stack: ["Shopify Liquid", "JavaScript", "CSS", "JSON", "Responsive UX"],
@@ -161,7 +184,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "mogachi-ruch-shopify-theme",
-      index: "08",
+      index: "09",
       title: "Mogachi Ruch",
       category: "Shopify / Food E-Commerce",
       stack: ["Shopify Liquid", "JavaScript", "CSS", "JSON", "Brand Design"],
@@ -170,8 +193,50 @@ export const PORTFOLIO_DATA = {
       link: "",
       github: "https://github.com/joshua14134/mogachi-ruch-shopify-theme",
     },
+    {
+      id: "speed-detector",
+      index: "10",
+      title: "Speed Detector",
+      category: "Hardware / Arduino",
+      stack: ["Arduino Uno", "C++", "IR Sensors", "16x2 LCD", "Embedded Systems"],
+      image: speedDetectorImg,
+      description: "Arduino-based vehicle speed detection system using dual IR sensors and a 16x2 LCD display. Measures the speed of moving vehicles in real time and triggers a visual warning when the speed exceeds a predefined limit.",
+      link: "",
+      github: "https://github.com/joshua14134/Speed-Detector-using-Arduino",
+    },
+    {
+      id: "supercar-store",
+      index: "11",
+      title: "The Super Wheel",
+      category: "Full Stack E-Commerce",
+      stack: ["PHP", "MySQL", "HTML5", "CSS", "JavaScript"],
+      image: supercarStoreImg,
+      description: "Full-stack supercar and automotive accessories e-commerce platform with user authentication, product browsing, cart and checkout, plus a full admin dashboard for adding, editing and deleting inventory.",
+      link: "",
+      github: "https://github.com/joshua14134/SUPERCAR-AND-PARTS-SELLING-WEBSITE-USING-HTML-CSS-JAVA-PHP",
+    },
+    {
+      id: "ic741-tester",
+      index: "12",
+      title: "IC741 Op-Amp Tester",
+      category: "Electronics / Circuit Design",
+      stack: ["Analog Electronics", "IC741", "Breadboard Prototyping", "Circuit Design"],
+      image: ic741TesterImg,
+      description: "Compact test circuit built to verify whether an IC741 operational amplifier is functioning correctly, using passive components, diodes and an LED indicator for a quick pass/fail read on a breadboard.",
+      link: "",
+      github: "https://github.com/joshua14134/Operational-Amplifier-IC741-Tester",
+    },
   ],
   experiences: [
+    {
+      id: "surya-fintech",
+      title: "Data Analyst Intern",
+      company: "Surya Fintech — Client: HSBC Bank",
+      period: "Dec 2026 — Present",
+      description: "Segmenting customer data across Asia and the Middle East to identify premium and other target audiences. Analysing large datasets using Google BigQuery and Excel to support audience segmentation, and preparing clear segment reports for the team.",
+      icon: "query_stats",
+      type: "Remote / Fintech Analytics",
+    },
     {
   id: "cur-explore",
   title: "Exploring & Building",
@@ -217,37 +282,56 @@ export const PORTFOLIO_DATA = {
       icon: "auto_awesome",
       type: "Virtual / Specialization",
     },
+    {
+      id: "certifications",
+      title: "Professional Certifications",
+      company: "Google Cloud & Alteryx",
+      period: "Sept 2024 — Nov 2024",
+      description: "Machine Learning Operations (MLOps) for Generative AI, Prompt Design in Vertex AI, Gemini for Data Scientists and Analysts, and the Alteryx Designer Core Certification.",
+      icon: "verified",
+      type: "Certifications",
+    },
   ],
   skills: [
     {
       id: "lang",
       title: "Languages",
-      skills: "TypeScript, JavaScript, Python, C#, C++, Java, SQL, HTML5/CSS3",
+      skills: "TypeScript, JavaScript, Python, C#, C++, Java, SQL, PHP, Embedded C, HTML5/CSS3",
     },
     {
       id: "front",
       title: "Frontend",
-      skills: "React 19, Next.js, Tailwind CSS, Framer Motion, WebGL Canvas, Vite, D3.js",
+      skills: "React 19, Next.js, Tailwind CSS, Framer Motion, WebGL Canvas, Vite, D3.js, Responsive UI",
     },
     {
       id: "back",
       title: "Backend",
-      skills: "Node.js, Express, Prisma ORM, MySQL, REST APIs, Node Server Caching",
+      skills: "Node.js, Express, Prisma ORM, MySQL, Supabase, REST APIs, Node Server Caching",
     },
     {
       id: "ml",
       title: "ML & Vision",
-      skills: "MLOps, Model Pipelines, YOLOv8 Core, OpenCV, Fine-Tuning, Vector Search",
+      skills: "MLOps, Model Pipelines, YOLOv8 Core, OpenCV, Flask, LLMs, Generative AI, Prompt Design, Fine-Tuning, Vector Search",
     },
     {
       id: "embed",
       title: "Embedded Systems",
-      skills: "ESP32 DevKit, Arduino, Hardware Integration, Sensor Calibration, Tactile Microchips",
+      skills: "ESP32 DevKit, ESP32-CAM, Arduino, Embedded C, IoT, Bluetooth, Hardware Integration, Sensor Calibration, Tactile Microchips",
     },
     {
       id: "tools",
       title: "VR & Tools",
-      skills: "Unity Engine, Meta Quest SDK, Git/GitHub, Figma Design, Blender 3D Modeling",
+      skills: "Unity Engine, Meta Quest SDK, XR Interaction Toolkit, Git/GitHub, VS Code, Postman, Vercel, Figma Design, Blender 3D Modeling",
+    },
+    {
+      id: "data",
+      title: "Data & Analytics",
+      skills: "Google BigQuery, Excel, Alteryx, Data Segmentation, Statistical Analysis, Reporting & Dashboards",
+    },
+    {
+      id: "testing",
+      title: "Testing & Manufacturing",
+      skills: "Product Testing, Performance Testing, Durability, Vibration Analysis, FOTA Firmware Testing, Troubleshooting",
     },
   ],
 };

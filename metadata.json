@@ -1,6 +1,8 @@
 {
-  "name": "Joshua Colaco Portfolio",
-  "description": "An interactive cinematic portfolio for Joshua Colaco, Full-Stack Developer and AI Engineer, styled in Obsidian Noir with dynamic project galleries, tech ecosystems, and a Gemini AI interactive chat.",
+  "name": "Joshua Colaco | Data Analyst, Full-Stack Developer & AI Engineer Portfolio",
+  "description": "Portfolio of Joshua Colaco - Data Analyst Intern at Surya Fintech (HSBC) and Full-Stack Developer. Google BigQuery, Excel, Alteryx, React, Node.js, AI and embedded systems.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

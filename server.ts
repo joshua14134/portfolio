@@ -3,6 +3,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import crypto from "crypto";
+import { sendContactEmail, activeProvider, type MailResult } from "./mailer";
 
 dotenv.config();
 
@@ -37,31 +38,11 @@ interface Message {
   date: string;
 }
 
-const messageHistory: Message[] = [
-  {
-    id: "1",
-    name: "Dr. Maria Souza",
-    email: "mariasouza@pcce.edu",
-    text: "Impressive work bridging hardware and AI, Joshua. Keep up the high standard at PCCE!",
-    date: "July 08, 2026",
-  },
-  {
-    id: "2",
-    name: "Google Recruiter Team",
-    email: "talent-acquisition@google.com",
-    text: "We loved your prompt engineering work during the Google Generative AI internship. Let's stay in touch!",
-    date: "July 10, 2026",
-  },
-  {
-    id: "3",
-    name: "IFB Plant Manager",
-    email: "rnd-vibration@ifb.co.in",
-    text: "Outstanding commitment during your R&D lab test internship, Joshua. Your compliance validations were spot on.",
-    date: "July 11, 2026",
-  },
-];
+// Starts empty on purpose — no fabricated testimonials. Real messages arrive
+// through POST /api/contact and are kept in memory only (cleared on restart).
+const messageHistory: Message[] = [];
 
-app.post("/api/contact", (req, res) => {
+app.post("/api/contact", async (req, res) => {
   try {
     const clientIP = req.ip || "unknown-ip";
     if (isIPRateLimited(clientIP)) {
@@ -99,7 +80,30 @@ app.post("/api/contact", (req, res) => {
       messageHistory.splice(100);
     }
 
-    return res.status(200).json({ success: true, messages: messageHistory });
+    // The site hands visitors off to WhatsApp, so this endpoint only maintains
+    // the in-memory feed. It still mirrors the message to email when a provider
+    // is configured — a useful backup — but stays quiet when one isn't.
+    let mail: MailResult = { delivered: false, provider: "none" };
+    if (activeProvider() !== "none") {
+      mail = await sendContactEmail({
+        name: newMessage.name,
+        email: newMessage.email,
+        text: newMessage.text,
+        date: newMessage.date,
+      });
+      if (mail.delivered) {
+        console.log(`[contact] email copy delivered via ${mail.provider} from ${newMessage.email}`);
+      } else {
+        console.warn(`[contact] email copy NOT delivered (${mail.provider}): ${mail.error}`);
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      delivered: mail.delivered,
+      provider: mail.provider,
+      messages: messageHistory,
+    });
   } catch (error: any) {
     return res.status(500).json({ error: "An internal server error occurred." });
   }
@@ -126,6 +130,16 @@ async function startServer() {
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://0.0.0.0:${PORT}`);
+
+    const provider = activeProvider();
+    if (provider === "none") {
+      console.warn(
+        "[mailer] No email backup configured — the contact form hands visitors off to WhatsApp instead.\n" +
+        "         Optional: add RESEND_API_KEY, WEB3FORMS_ACCESS_KEY, or SMTP_HOST/SMTP_USER/SMTP_PASS to .env for an email copy too (see .env.example)."
+      );
+    } else {
+      console.log(`[mailer] Email backup active via: ${provider} — every contact message is also emailed to you.`);
+    }
   });
 }
 
